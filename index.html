@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ArviHub — Arvi Interactive</title>
+
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#F93C10" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ArviHub" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="./favicon-32.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+/* ══════════ ARVI BRAND SYSTEM ══════════
+   Cream #EFE9DD · Ink #0C0C0B · Vermillion #F93C10
+   Sampled directly from the ARVI. wordmark.            */
+:root{
+  --font:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --logo:"Archivo Black","Plus Jakarta Sans",sans-serif;
+  --arvi:#F93C10; --arvi2:#FF6033; --arviDim:#D62F08;
+  --vio:#6C5CE7; --cy:#0E8FA0; --grn:#0F9E4F; --ylw:#A87A00; --red:#D93025;
+  --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
+  --easeO:cubic-bezier(.16,1,.3,1);
+}
+[data-t="light"]{
+  --wall:
+    radial-gradient(900px 560px at 6% -8%, rgba(249,60,16,.10), transparent 62%),
+    radial-gradient(760px 520px at 98% 2%, rgba(12,12,11,.05), transparent 60%),
+    #EFE9DD;
+  --bg1:#F6F2EA;
+  --panel:rgba(255,255,255,.80); --panel2:#FFFFFF;
+  --sidebar:rgba(243,238,229,.94);
+  --hair:rgba(12,12,11,.10); --hair2:rgba(12,12,11,.18);
+  --ink:#0C0C0B; --ink2:#4A4740; --ink3:#8B8577;
+  --sh-sm:0 1px 2px rgba(12,12,11,.06);
+  --sh:0 1px 3px rgba(12,12,11,.07), 0 10px 30px rgba(12,12,11,.06);
+  --sh-lg:0 20px 60px rgba(12,12,11,.14);
+}
+[data-t="dark"]{
+  --wall:
+    radial-gradient(900px 560px at 6% -8%, rgba(249,60,16,.16), transparent 62%),
+    radial-gradient(760px 520px at 98% 2%, rgba(108,92,231,.10), transparent 60%),
+    #0C0C0B;
+  --bg1:#141311;
+  --panel:rgba(28,27,24,.84); --panel2:#1C1B18;
+  --sidebar:rgba(18,17,15,.92);
+  --hair:rgba(239,233,221,.10); --hair2:rgba(239,233,221,.18);
+  --ink:#EFE9DD; --ink2:#B5AFA3; --ink3:#77726A;
+  --sh-sm:0 1px 2px rgba(0,0,0,.4);
+  --sh:0 1px 3px rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.4);
+  --sh-lg:0 24px 70px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%}
+body{
+  font-family:var(--font); background:var(--wall); background-attachment:fixed;
+  color:var(--ink); font-weight:600; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased; overscroll-behavior:none;
+}
+b,strong{font-weight:800}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em}
+::selection{background:rgba(249,60,16,.24)}
+
+/* ══════════ LOGO ══════════ */
+.wordmark{font-family:var(--logo);letter-spacing:-.03em;line-height:1;color:var(--ink);user-select:none}
+.wordmark .v,.wordmark .d{color:var(--arvi)}
+
+/* ══════════ SHELL ══════════ */
+.app{height:100vh;display:flex;overflow:hidden}
+.sidebar{
+  width:252px;flex-shrink:0;display:flex;flex-direction:column;padding:20px 14px;
+  background:var(--sidebar);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);
+  border-right:1px solid var(--hair);
+}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 24px}
+.brand .mk{width:38px;height:38px;border-radius:11px;background:#EFE9DD;border:1px solid var(--hair);display:grid;place-items:center;position:relative;flex-shrink:0}
+.brand .mk span{font-family:var(--logo);font-size:19px;color:#0C0C0B;line-height:1}
+.brand .mk i{position:absolute;right:6px;bottom:9px;width:6px;height:6px;border-radius:50%;background:var(--arvi)}
+.brand .tx b{font-family:var(--logo);font-size:15px;letter-spacing:-.02em;display:block;line-height:1.05}
+.brand .tx span{font-size:9.5px;color:var(--ink3);letter-spacing:.09em;text-transform:uppercase;font-weight:800}
+
+.navgrp{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--ink3);padding:15px 10px 6px;text-transform:uppercase}
+.navi{
+  display:flex;align-items:center;gap:10px;padding:8.5px 10px;border-radius:10px;cursor:pointer;
+  font-size:13.5px;font-weight:700;color:var(--ink2);position:relative;margin-bottom:1px;transition:color .15s var(--easeO);
+}
+.navi:hover{color:var(--ink)}
+.navi em{font-style:normal;font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.navi .n{margin-left:auto;font-size:10.5px;font-weight:800;background:var(--hair2);padding:1px 7px;border-radius:20px;color:var(--ink2)}
+.navi.on{color:var(--ink)}
+.navi.on .n{background:var(--arvi);color:#fff}
+.navpill{position:absolute;inset:0;background:var(--panel2);border-radius:10px;box-shadow:var(--sh-sm);border:1px solid var(--hair);z-index:-1}
+.navi.on::before{content:"";position:absolute;left:-14px;top:50%;transform:translateY(-50%);width:3px;height:17px;border-radius:0 3px 3px 0;background:var(--arvi)}
+
+.sidefoot{margin-top:auto}
+.netcard{padding:13px;border-radius:14px;background:var(--panel2);border:1px solid var(--hair);box-shadow:var(--sh-sm);cursor:pointer;transition:transform .18s var(--easeO)}
+.netcard:hover{transform:translateY(-2px)}
+.netcard .top{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;color:var(--ink3);margin-bottom:7px;letter-spacing:.05em}
+.netcard .amt{font-size:20px;font-weight:800;letter-spacing:-.035em}
+.netcard .sub{font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:2px}
+
+.main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.topbar{
+  height:64px;flex-shrink:0;display:flex;align-items:center;gap:13px;padding:0 24px;
+  border-bottom:1px solid var(--hair);background:var(--bg1);
+}
+.topbar h1{font-size:19px;letter-spacing:-.035em}
+.topbar .sub{font-size:11.5px;font-weight:700;color:var(--ink3);margin-top:1px}
+.sp{flex:1}
+.searchbox{display:flex;align-items:center;gap:8px;width:224px;padding:8px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--hair);transition:.16s}
+.searchbox:focus-within{border-color:var(--arvi);box-shadow:0 0 0 3px rgba(249,60,16,.14)}
+.searchbox input{border:none;outline:none;background:transparent;font-family:var(--font);font-size:12.5px;font-weight:700;color:var(--ink);flex:1;min-width:0}
+.searchbox input::placeholder{color:var(--ink3);font-weight:600}
+.kbd{font-size:10px;font-weight:800;color:var(--ink3);background:var(--hair);padding:1px 6px;border-radius:5px}
+.results{position:absolute;top:56px;right:24px;width:340px;max-height:380px;overflow-y:auto;z-index:60;background:var(--panel2);border:1px solid var(--hair2);border-radius:16px;box-shadow:var(--sh-lg);padding:8px}
+.rgrp{font-size:10px;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px 4px}
+.ritem{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;transition:.12s}
+.ritem:hover{background:var(--hair)}
+.ritem b{font-size:12.5px;font-weight:700;display:block}
+.ritem span{font-size:11px;font-weight:600;color:var(--ink3)}
+
+.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--hair);background:var(--panel2);color:var(--ink2);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:.16s var(--easeO);flex-shrink:0;box-shadow:var(--sh-sm)}
+.ib:hover{transform:translateY(-2px);color:var(--ink)}
+.statuspill{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:20px;background:var(--panel2);border:1px solid var(--hair);cursor:pointer;transition:.16s;box-shadow:var(--sh-sm)}
+.statuspill:hover{transform:translateY(-2px)}
+.statuspill span{font-size:11.5px;font-weight:800}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.who{display:flex;align-items:center;gap:9px;padding:4px 12px 4px 4px;border-radius:22px;background:var(--panel2);border:1px solid var(--hair);cursor:pointer;box-shadow:var(--sh-sm);transition:.16s}
+.who:hover{transform:translateY(-2px)}
+.av{border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+
+.content{flex:1;overflow-y:auto;padding:26px 28px 90px}
+.content::-webkit-scrollbar{width:10px}
+.content::-webkit-scrollbar-thumb{background:var(--hair2);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+
+/* ══════════ SURFACES ══════════ */
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh)}
+.g{display:grid;gap:15px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g23{grid-template-columns:1.6fr 1fr}
+.g32{grid-template-columns:2fr 1.2fr}
+@media(max-width:1200px){.g4{grid-template-columns:repeat(2,1fr)}.g23,.g3,.g2,.g32{grid-template-columns:1fr}}
+.h2{font-size:16px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.tag{font-size:9.5px;font-weight:800;padding:2.5px 8px;border-radius:6px;background:var(--hair);color:var(--ink3);letter-spacing:.04em}
+.tag.live{background:rgba(15,158,79,.14);color:var(--grn)}
+.sub{font-size:12.5px;font-weight:650;color:var(--ink3);margin:3px 0 16px}
+
+.kpi{position:relative;overflow:hidden;transition:transform .22s var(--easeO),box-shadow .22s var(--easeO)}
+.kpi:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.kpi .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;margin-bottom:13px}
+.kpi .lb{font-size:11.5px;font-weight:800;color:var(--ink3)}
+.kpi .vl{font-size:31px;font-weight:800;letter-spacing:-.045em;margin:4px 0 3px;font-variant-numeric:tabular-nums;line-height:1.05}
+.kpi .sb{font-size:11.5px;font-weight:700;color:var(--ink3)}
+
+.ins{display:flex;gap:12px;padding:13px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--hair);margin-bottom:9px;transition:transform .16s var(--easeO)}
+.ins:hover{transform:translateX(4px)}
+.ins .b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.ins small{font-size:10.5px;font-weight:800;display:block;margin-bottom:2px}
+.ins p{font-size:12.8px;font-weight:650;line-height:1.55;color:var(--ink)}
+
+.bar{height:6px;border-radius:20px;background:var(--hair);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:20px}
+.chip{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.c-on{background:rgba(15,158,79,.14);color:var(--grn)}
+.c-up{background:rgba(14,143,160,.14);color:var(--cy)}
+.c-dn{background:var(--hair);color:var(--ink3)}
+.c-w{background:rgba(168,122,0,.15);color:var(--ylw)}
+.c-r{background:rgba(217,48,37,.12);color:var(--red)}
+.c-a{background:rgba(249,60,16,.13);color:var(--arvi)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--panel2);border:1px solid var(--hair)}
+.row{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;transition:.14s}
+.row:hover{background:var(--panel2)}
+
+.btn{padding:8px 16px;border-radius:11px;border:1px solid var(--hair2);background:var(--panel2);color:var(--ink);font-size:12.5px;font-weight:800;cursor:pointer;font-family:var(--font);box-shadow:var(--sh-sm);transition:transform .15s var(--easeO),box-shadow .15s var(--easeO);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.p{background:var(--arvi);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(249,60,16,.3)}
+.btn.p:hover{background:var(--arviDim);box-shadow:0 10px 26px rgba(249,60,16,.4)}
+.btn.v{background:var(--vio);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(108,92,231,.3)}
+.btn.d{background:transparent;border-color:var(--red);color:var(--red)}
+.btn.s{padding:5px 12px;font-size:11.5px;border-radius:9px}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--hair);border-radius:11px;padding:3px;gap:2px;box-shadow:var(--sh-sm);flex-wrap:wrap}
+.seg a{padding:6px 13px;border-radius:8px;font-size:12px;font-weight:800;color:var(--ink2);cursor:pointer;transition:.16s;white-space:nowrap}
+.seg a.on{background:var(--arvi);color:#fff}
+
+.tk{padding:13px;border-radius:14px;background:var(--panel2);border:1px solid var(--hair);margin-bottom:9px;transition:transform .16s var(--easeO)}
+.tk:hover{transform:translateY(-2px)}
+.tk.dn{opacity:.55}.tk.dn .tt{text-decoration:line-through}
+.tt{font-size:13.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:5px;line-height:1.3}
+.tm{font-size:11.5px;font-weight:700;color:var(--ink3);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.col{background:var(--panel);border:1px solid var(--hair);border-radius:var(--r-lg);padding:13px;box-shadow:var(--sh)}
+.colh{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink2);margin-bottom:12px;padding:0 3px}
+.colh i{width:7px;height:7px;border-radius:50%;font-style:normal}
+.colh span{margin-left:auto;font-size:11px;font-weight:800;background:var(--hair);padding:1px 7px;border-radius:20px;color:var(--ink3)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-weight:700}
+.tbl th{text-align:left;font-size:11px;font-weight:800;color:var(--ink3);padding:0 11px 10px;border-bottom:1px solid var(--hair)}
+.tbl td{padding:12px 11px;border-bottom:1px solid var(--hair)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover{background:var(--panel2)}
+.num{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.02em}
+.stat{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;padding:7px 0;border-top:1px solid var(--hair)}
+.stat span{color:var(--ink3)}
+.stat b{font-weight:800;font-variant-numeric:tabular-nums}
+.emp{text-align:center;padding:36px 16px;color:var(--ink3);font-size:13px;font-weight:700}
+.emp div{font-size:32px;margin-bottom:8px;opacity:.4}
+
+/* ══════════ FORMS ══════════ */
+.fld{margin-bottom:13px}
+.fld label{font-size:12px;font-weight:800;color:var(--ink2);display:block;margin-bottom:5px}
+.fld input,.fld select,.fld textarea{
+  width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--hair2);
+  background:var(--panel2);color:var(--ink);font-size:13.5px;font-weight:700;font-family:var(--font);outline:none;transition:.14s;
+}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--arvi);box-shadow:0 0 0 3.5px rgba(249,60,16,.16)}
+.fld input:disabled{background:transparent;border-color:transparent;padding-left:0;color:var(--ink);cursor:default}
+.fld textarea{resize:vertical}
+.fld.bad input{border-color:var(--red);box-shadow:0 0 0 3.5px rgba(217,48,37,.14)}
+.hint{font-size:11px;font-weight:700;color:var(--ink3);margin-top:4px}
+.hint.err{color:var(--red)}
+.hint.ok{color:var(--grn)}
+
+/* ══════════ ADMIN ══════════ */
+.setrow{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.setrow:last-child{border-bottom:none}
+.setrow .lbl{width:190px;flex-shrink:0;padding-top:8px}
+.setrow .lbl b{font-size:12.5px;font-weight:800;display:block}
+.setrow .lbl span{font-size:11px;font-weight:650;color:var(--ink3)}
+.setrow .val{flex:1;min-width:0}
+@media(max-width:760px){.setrow{flex-direction:column;gap:4px}.setrow .lbl{width:auto;padding-top:0}}
+.reveal{display:flex;gap:6px;align-items:center}
+.reveal .ib{width:32px;height:32px;font-size:13px}
+.meter{height:8px;border-radius:20px;background:var(--hair);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:20px;background:var(--arvi)}
+.logoprev{width:100%;height:110px;border-radius:14px;border:1px dashed var(--hair2);display:grid;place-items:center;background:var(--panel2);overflow:hidden}
+.logoprev img{max-width:80%;max-height:80%;object-fit:contain}
+.swatch{display:flex;gap:10px;flex-wrap:wrap}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--hair);width:104px}
+.sw .c{height:56px}
+.sw .m{padding:7px 9px;background:var(--panel2)}
+.sw b{font-size:11px;font-weight:800;display:block}
+.sw span{font-size:10px;font-weight:700;color:var(--ink3);font-variant-numeric:tabular-nums}
+
+/* ══════════ CAROUSEL / CHART ══════════ */
+.carowrap{position:relative}
+.caro{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.caro::-webkit-scrollbar{display:none}
+.cslide{scroll-snap-align:start;flex:0 0 auto;width:280px}
+.mo{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--hair);background:var(--panel2);box-shadow:var(--sh);height:100%}
+.mo .im{height:150px;display:grid;place-items:center;font-size:52px}
+.carodots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.carodots i{width:6px;height:6px;border-radius:50%;background:var(--hair2);cursor:pointer;transition:.2s;font-style:normal}
+.carodots i.on{width:20px;border-radius:4px;background:var(--arvi)}
+.caronav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--panel2);border:1px solid var(--hair2);box-shadow:var(--sh);display:grid;place-items:center;cursor:pointer;z-index:5;transition:.16s}
+.caronav:hover{transform:translateY(-50%) scale(1.08)}
+.caronav.l{left:-6px}.caronav.r{right:-6px}
+.chartwrap{position:relative;height:180px}
+
+/* ══════════ LOGIN ══════════ */
+.lock{height:100vh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.lockin{text-align:center;max-width:440px;width:100%;position:relative;z-index:2}
+.lockin .bigmark{font-family:var(--logo);font-size:52px;letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+.lockin .tl{font-size:13.5px;font-weight:700;color:var(--ink3);margin-top:8px;margin-bottom:30px}
+.users{display:flex;gap:14px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.us{cursor:pointer;text-align:center;padding:14px 10px;border-radius:18px;transition:transform .2s var(--easeO),background .2s;border:1px solid transparent;width:106px}
+.us:hover{background:var(--panel2);transform:translateY(-3px)}
+.us.on{background:var(--panel2);border-color:var(--hair2);box-shadow:var(--sh-lg)}
+.us .av{width:60px;height:60px;font-size:27px;margin:0 auto 9px}
+.us b{font-size:13px;font-weight:800;display:block;letter-spacing:-.02em}
+.us span{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.pin{display:flex;gap:11px;justify-content:center;margin-bottom:16px}
+.pin input{width:50px;height:58px;text-align:center;font-size:25px;font-weight:800;border-radius:14px;border:1px solid var(--hair2);background:var(--panel2);color:var(--ink);outline:none;font-family:var(--font);transition:.14s}
+.pin input:focus{border-color:var(--arvi);box-shadow:0 0 0 3.5px rgba(249,60,16,.18)}
+.shk{animation:sh .4s}
+@keyframes sh{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+/* ══════════ OVERLAYS ══════════ */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(12,12,11,.42);backdrop-filter:blur(6px)}
+.mbox{width:100%;max-width:470px;background:var(--bg1);border:1px solid var(--hair2);border-radius:var(--r-xl);padding:24px;box-shadow:var(--sh-lg);max-height:88vh;overflow-y:auto}
+.toast{position:fixed;bottom:22px;right:22px;z-index:110;display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.tst{display:flex;align-items:center;gap:11px;padding:12px 17px;border-radius:16px;background:var(--bg1);border:1px solid var(--hair2);box-shadow:var(--sh-lg);max-width:320px}
+.tst em{font-style:normal;font-size:19px}
+.tst b{font-size:13px;font-weight:800;display:block}
+.tst small{font-size:11.5px;font-weight:700;color:var(--ink3)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:105;overflow:hidden}
+.conf i{position:absolute;font-style:normal}
+
+/* ══════════ MOBILE ══════════ */
+.mob{display:none}
+@media(max-width:900px){
+  .sidebar{display:none}
+  .mob{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--sidebar);backdrop-filter:blur(28px) saturate(150%);border-top:1px solid var(--hair);padding:8px 4px calc(9px + env(safe-area-inset-bottom));justify-content:space-around}
+  .mob a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:800;color:var(--ink3);cursor:pointer;padding:5px 9px;border-radius:12px}
+  .mob a.on{color:var(--arvi)}
+  .mob a em{font-style:normal;font-size:18px}
+  .content{padding:16px 14px 84px}
+  .topbar{padding:0 14px;gap:8px}
+  .topbar h1{font-size:17px}
+  .g4,.g3,.g2,.g23,.g32{grid-template-columns:1fr}
+  .hm{display:none}
+  .cslide{width:240px}
+}
+</style>
+</head>
+<body data-t="light">
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const {useState,useEffect,useMemo,useRef,useCallback} = React;
+
+/* ════════════════════════════════════════════════════════
+   CONFIG — paste your Google Apps Script /exec URL below.
+   ════════════════════════════════════════════════════════ */
+const CONFIG = {
+  SHEET_API: "",
+  COMPANY: "Arvi Interactive",
+  POINTS: { star: 10, choc: 5 },
+};
+
+const BRAND={cream:"#EFE9DD",ink:"#0C0C0B",arvi:"#F93C10"};
+
+/* ─────────── ADMIN SETTINGS SCHEMA ───────────
+   Add a field here and it appears in Admin, saves to the
+   Settings sheet, and counts toward completeness. No other
+   code changes needed.                                     */
+const SETTINGS=[
+ {g:"Company",em:"🏢",d:"Identity and branding",fields:[
+   {k:"legalName",l:"Legal entity name",h:"As registered with MCA",ph:"Arvi Interactive Private Limited"},
+   {k:"brandName",l:"Brand name",h:"Shown across the app",ph:"Arvi Interactive"},
+   {k:"tagline",l:"Tagline",ph:"Design × Engineering studio"},
+   {k:"founded",l:"Founded",ph:"January 2024"},
+   {k:"logoUrl",l:"Office logo URL",h:"Direct link to PNG or SVG",ph:"https://arviinteractive.in/logo.svg",type:"logo"},
+   {k:"domain",l:"Primary domain",ph:"arviinteractive.in"},
+   {k:"altDomains",l:"Other domains",h:"Comma separated",ph:"arvi.in, arviinteractive.com"},
+ ]},
+ {g:"Contact",em:"✉️",d:"How clients and vendors reach Arvi",fields:[
+   {k:"email",l:"Primary email",type:"email",ph:"hello@arviinteractive.in"},
+   {k:"billingEmail",l:"Billing email",type:"email",ph:"accounts@arviinteractive.in"},
+   {k:"supportEmail",l:"Support email",type:"email",ph:"support@arviinteractive.in"},
+   {k:"phone",l:"Phone",ph:"+91 98765 43210"},
+   {k:"website",l:"Website",ph:"https://arviinteractive.in"},
+   {k:"addressLine",l:"Registered address",type:"area",ph:"12, Race Course Road"},
+   {k:"city",l:"City",ph:"Coimbatore"},
+   {k:"state",l:"State",ph:"Tamil Nadu"},
+   {k:"pincode",l:"PIN code",ph:"641018"},
+ ]},
+ {g:"Legal & Tax",em:"⚖️",d:"Statutory registrations — needed for invoicing",fields:[
+   {k:"gstin",l:"GSTIN",h:"15-character GST number",ph:"33ABCDE1234F1Z5",v:"gstin",sec:true},
+   {k:"pan",l:"PAN",h:"10-character company PAN",ph:"ABCDE1234F",v:"pan",sec:true},
+   {k:"cin",l:"CIN",h:"Corporate identity number",ph:"U72900TZ2024PTC012345",sec:true},
+   {k:"tan",l:"TAN",h:"For TDS filings",ph:"CHEA12345B",sec:true},
+   {k:"udyam",l:"Udyam / MSME",ph:"UDYAM-TN-33-0012345"},
+   {k:"gstStateCode",l:"GST state code",h:"33 = Tamil Nadu",ph:"33"},
+   {k:"gstScheme",l:"GST scheme",type:"select",opts:["Regular","Composition","Not registered"]},
+ ]},
+ {g:"Banking",em:"🏦",d:"Where client payments land",fields:[
+   {k:"bankName",l:"Bank name",ph:"HDFC Bank"},
+   {k:"accountName",l:"Account holder",ph:"Arvi Interactive Private Limited"},
+   {k:"accountNo",l:"Account number",sec:true,ph:"50100XXXXXXXXX"},
+   {k:"ifsc",l:"IFSC code",v:"ifsc",ph:"HDFC0001234"},
+   {k:"branch",l:"Branch",ph:"RS Puram, Coimbatore"},
+   {k:"upi",l:"UPI ID",ph:"arvi@hdfcbank"},
+ ]},
+ {g:"Digital IDs",em:"🌐",d:"Accounts and handles Arvi owns",fields:[
+   {k:"instagram",l:"Instagram",ph:"@arviinteractive"},
+   {k:"linkedin",l:"LinkedIn",ph:"linkedin.com/company/arvi"},
+   {k:"x",l:"X / Twitter",ph:"@arvistudio"},
+   {k:"behance",l:"Behance",ph:"behance.net/arvi"},
+   {k:"dribbble",l:"Dribbble",ph:"dribbble.com/arvi"},
+   {k:"github",l:"GitHub org",ph:"github.com/arvi-interactive"},
+   {k:"figmaTeam",l:"Figma team",ph:"figma.com/files/team/…"},
+   {k:"workspaceAdmin",l:"Google Workspace admin",type:"email",ph:"admin@arviinteractive.in"},
+ ]},
+ {g:"Invoicing",em:"🧾",d:"Defaults applied to every invoice",fields:[
+   {k:"invoicePrefix",l:"Invoice prefix",ph:"ARV/26-27/"},
+   {k:"nextInvoiceNo",l:"Next invoice number",ph:"001"},
+   {k:"paymentTerms",l:"Payment terms",type:"select",opts:["On receipt","Net 7","Net 15","Net 30","50% advance"]},
+   {k:"currency",l:"Currency",type:"select",opts:["INR (₹)","USD ($)","EUR (€)","GBP (£)"]},
+   {k:"sacCode",l:"SAC / HSN code",h:"998314 = IT design & development",ph:"998314"},
+   {k:"gstRate",l:"Default GST rate",type:"select",opts:["18%","12%","5%","0% (export)"]},
+ ]},
+];
+const VALID={
+  gstin:{re:/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/,msg:"Format: 33ABCDE1234F1Z5"},
+  pan:{re:/^[A-Z]{5}[0-9]{4}[A-Z]$/,msg:"Format: ABCDE1234F"},
+  ifsc:{re:/^[A-Z]{4}0[A-Z0-9]{6}$/,msg:"Format: HDFC0001234"},
+};
+
+/* ─────────── SEED DATA ─────────── */
+const SEED={
+team:[
+  {id:"manoj",name:"Manoj",role:"Marketing & Ops",em:"🎯",pin:"1111",admin:"yes",bg:"linear-gradient(155deg,#FF6033,#F93C10)",skills:["Digital Marketing","Budgeting","Client Relations"],joined:"Jan 2024",port:"manoj.arviinteractive.in"},
+  {id:"aravind",name:"Aravind",role:"Founder · Frontend",em:"🎨",pin:"2222",admin:"yes",bg:"linear-gradient(155deg,#8b7cf0,#6C5CE7)",skills:["React","UI/UX","Framer Motion"],joined:"Jan 2024",port:"aravind.dev"},
+  {id:"vinitha",name:"Vinitha",role:"Backend Engineer",em:"⚙️",pin:"3333",admin:"",bg:"linear-gradient(155deg,#38c6d9,#0E8FA0)",skills:["Node.js","PostgreSQL","APIs"],joined:"Feb 2024",port:"vinitha.dev"},
+],
+settings:{
+  legalName:"Arvi Interactive",brandName:"Arvi Interactive",tagline:"Design × Engineering studio",
+  founded:"January 2024",domain:"arviinteractive.in",email:"aravind@arviinteractive.in",
+  city:"Coimbatore",state:"Tamil Nadu",gstStateCode:"33",currency:"INR (₹)",gstRate:"18%",
+  paymentTerms:"50% advance",sacCode:"998314",invoicePrefix:"ARV/26-27/",nextInvoiceNo:"001",
+},
+projects:[
+  {id:"P001",client:"TechCorp Solutions",name:"Corporate Website Revamp",value:150000,received:75000,status:"Ongoing",start:"2026-06-01",due:"2026-08-15",split:{manoj:20,aravind:50,vinitha:30},health:82},
+  {id:"P002",client:"StartupXYZ",name:"Mobile App MVP",value:200000,received:0,status:"Upcoming",start:"2026-08-05",due:"2026-10-30",split:{manoj:15,aravind:45,vinitha:40},health:70},
+  {id:"P003",client:"Kovai Cafe",name:"Brand Identity + Site",value:45000,received:45000,status:"Completed",start:"2026-04-10",due:"2026-05-20",split:{manoj:25,aravind:55,vinitha:20},health:100},
+  {id:"P004",client:"MedPlus Clinic",name:"Appointment Dashboard",value:85000,received:40000,status:"Ongoing",start:"2026-06-20",due:"2026-08-05",split:{manoj:20,aravind:40,vinitha:40},health:54},
+  {id:"P005",client:"Anand Textiles",name:"E-commerce Storefront",value:120000,received:0,status:"Upcoming",start:"2026-09-01",due:"2026-11-15",split:{manoj:20,aravind:45,vinitha:35},health:65},
+],
+expenses:[
+  {id:1,date:"2026-02-24",title:"Team dinner — Kovai Grill",amt:3200,cat:"Team & Culture",by:"manoj",split:"equal",em:"🍽️"},
+  {id:2,date:"2026-03-22",title:"Claude Max subscription",amt:8500,cat:"Tools & Software",by:"aravind",split:"equal",em:"🤖"},
+  {id:3,date:"2026-04-20",title:"Figma Professional (3 seats)",amt:3800,cat:"Tools & Software",by:"aravind",split:"equal",em:"🎨"},
+  {id:4,date:"2026-05-18",title:"Instagram + Meta ads",amt:12000,cat:"Marketing",by:"manoj",split:"company",em:"📣"},
+  {id:5,date:"2026-05-14",title:"Team outing — Ooty trip",amt:14500,cat:"Team & Culture",by:"manoj",split:"equal",em:"🏔️"},
+  {id:6,date:"2026-06-10",title:"AWS hosting — TechCorp",amt:4200,cat:"Infrastructure",by:"vinitha",split:"project",em:"☁️",proj:"P001"},
+  {id:7,date:"2026-07-05",title:"Domain renewals (6)",amt:5400,cat:"Infrastructure",by:"vinitha",split:"company",em:"🌐"},
+  {id:8,date:"2026-07-02",title:"Digital marketing course",amt:6900,cat:"Learning",by:"manoj",split:"company",em:"📚"},
+],
+tasks:[
+  {id:1,title:"Design TechCorp homepage hero",who:"aravind",proj:"P001",status:"done",due:"2026-07-20",pri:"high",done:"2026-07-19"},
+  {id:2,title:"Build auth + roles API",who:"vinitha",proj:"P001",status:"doing",due:"2026-07-30",pri:"high"},
+  {id:3,title:"Instagram content calendar — Aug",who:"manoj",proj:null,status:"doing",due:"2026-07-29",pri:"med"},
+  {id:4,title:"MedPlus dashboard wireframes",who:"aravind",proj:"P004",status:"todo",due:"2026-08-01",pri:"high"},
+  {id:5,title:"Appointment booking endpoints",who:"vinitha",proj:"P004",status:"todo",due:"2026-08-03",pri:"high"},
+  {id:6,title:"StartupXYZ proposal + pricing",who:"manoj",proj:"P002",status:"doing",due:"2026-07-28",pri:"high"},
+  {id:7,title:"Kovai Cafe case study writeup",who:"manoj",proj:"P003",status:"done",due:"2026-07-15",pri:"low",done:"2026-07-14"},
+  {id:8,title:"Set up CI/CD pipeline",who:"vinitha",proj:null,status:"todo",due:"2026-08-10",pri:"med"},
+  {id:9,title:"Portfolio site — motion pass",who:"aravind",proj:null,status:"done",due:"2026-07-12",pri:"med",done:"2026-07-11"},
+  {id:10,title:"Anand Textiles requirement call",who:"manoj",proj:"P005",status:"todo",due:"2026-08-04",pri:"med"},
+],
+rewards:[
+  {id:1,to:"aravind",from:"vinitha",kind:"star",date:"2026-07-19",msg:"That hero section is FIRE 🔥 client loved it instantly"},
+  {id:2,to:"vinitha",from:"aravind",kind:"choc",date:"2026-07-18",msg:"Fixed the auth bug at 11pm. Legend."},
+  {id:3,to:"manoj",from:"aravind",kind:"star",date:"2026-07-16",msg:"Closed TechCorp deal — big one for us!"},
+  {id:4,to:"aravind",from:"manoj",kind:"star",date:"2026-07-14",msg:"Portfolio animations are Linear-level smooth"},
+  {id:5,to:"vinitha",from:"manoj",kind:"star",date:"2026-07-11",msg:"API docs were so clean, zero questions asked"},
+  {id:6,to:"aravind",from:"vinitha",kind:"choc",date:"2026-07-08",msg:"Helped me debug CORS for 2 hours 🍫"},
+  {id:7,to:"manoj",from:"vinitha",kind:"star",date:"2026-07-05",msg:"Instagram reach doubled this month!"},
+],
+moments:[
+  {id:1,em:"🍽️",bg:"linear-gradient(150deg,#FF6033,#FFB020)",title:"Team dinner at Kovai Grill",date:"24 Jul 2026",note:"Celebrated the TechCorp milestone. Vinitha's biryani review: 9/10.",vibe:"🎉"},
+  {id:2,em:"🏔️",bg:"linear-gradient(150deg,#38c6d9,#8b7cf0)",title:"Ooty weekend trip",date:"14 Jul 2026",note:"Two days offline. Came back with the ArviHub idea, actually.",vibe:"🌿"},
+  {id:3,em:"🏆",bg:"linear-gradient(150deg,#2fbf7a,#0E8FA0)",title:"First ₹1L+ project signed",date:"01 Jun 2026",note:"TechCorp said yes. Ordered cake. No regrets.",vibe:"🥳"},
+  {id:4,em:"🚀",bg:"linear-gradient(150deg,#8b7cf0,#F93C10)",title:"Arvi turns 6 months",date:"01 Jul 2026",note:"5 clients, 3 people, zero burnout. Onwards.",vibe:"✨"},
+],
+};
+const CATC={"Team & Culture":"#F93C10","Tools & Software":"#6C5CE7","Marketing":"#0E8FA0","Infrastructure":"#0F9E4F","Learning":"#A87A00"};
+const TODAY="2026-07-27";
+
+/* ─────────── HELPERS ─────────── */
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const short=n=>n>=1e7?"₹"+(n/1e7).toFixed(2)+"Cr":n>=1e5?"₹"+(n/1e5).toFixed(2)+"L":n>=1000?"₹"+(n/1000).toFixed(1)+"K":"₹"+Math.round(n);
+const days=d=>Math.ceil((new Date(d)-new Date(TODAY))/864e5);
+const fdate=d=>{const x=new Date(d);return isNaN(x)?d:x.toLocaleDateString("en-IN",{day:"numeric",month:"short"})};
+const monthKey=d=>{const x=new Date(d);return isNaN(x)?"":x.toLocaleDateString("en-IN",{month:"short"})};
+const pts=k=>k==="star"?CONFIG.POINTS.star:CONFIG.POINTS.choc;
+const mask=v=>!v?"":v.length<=4?"••••":"•".repeat(Math.max(0,v.length-4))+v.slice(-4);
+
+/* ═══════════ SESSION + STATE PERSISTENCE ═══════════
+   Everything the app remembers between visits lives in one
+   localStorage key. Data itself always comes from Sheets —
+   this only stores "who am I and where was I".
+   Note: this is per-device. Signing in on your phone won't
+   restore the scroll position from your laptop; that needs
+   server-side state (see the setup guide's database section). */
+const STORE={
+  KEY:"arvihub.state.v1",
+  DAYS:30,
+  read(){ try{return JSON.parse(localStorage.getItem(this.KEY)||"{}")}catch(e){return {}} },
+  write(patch){ try{localStorage.setItem(this.KEY,JSON.stringify({...this.read(),...patch}))}catch(e){} },
+  clear(){ try{localStorage.removeItem(this.KEY)}catch(e){} },
+  /* returns the signed-in user id if the session is still valid */
+  session(){
+    const s=this.read();
+    if(!s.user||!s.at) return null;
+    const ageDays=(Date.now()-s.at)/864e5;
+    if(ageDays>this.DAYS){ this.clear(); return null; }
+    return s.user;
+  },
+  signIn(user){ this.write({user,at:Date.now()}); },
+  touch(){ const s=this.read(); if(s.user) this.write({at:Date.now()}); },
+  signOut(){ const s=this.read(); this.write({user:null,at:null,ui:s.ui||{},scroll:s.scroll||{}}); },
+};
+
+/* useState that survives refreshes. Each view swaps useState
+   for this and its filter is remembered automatically. */
+function usePersistedState(key,initial){
+  const [v,setV]=useState(()=>{
+    const ui=STORE.read().ui||{};
+    return ui[key]!==undefined?ui[key]:initial;
+  });
+  useEffect(()=>{
+    const s=STORE.read();
+    STORE.write({ui:{...(s.ui||{}),[key]:v}});
+  },[key,v]);
+  return [v,setV];
+}
+
+function useCount(target,ms=1.1){
+  const [v,setV]=useState(0); const obj=useRef({n:0});
+  useEffect(()=>{const tw=gsap.to(obj.current,{n:target,duration:ms,ease:"power3.out",onUpdate:()=>setV(obj.current.n)});return()=>tw.kill()},[target]);
+  return v;
+}
+const Money=({v,s})=>{const c=useCount(v);return <>{s?short(c):inr(c)}</>};
+const Plain=({v})=>{const c=useCount(v);return <>{Math.round(c)}</>};
+
+function Reveal({children,k}){
+  const ref=useRef();
+  useEffect(()=>{
+    if(!ref.current)return;
+    const items=ref.current.querySelectorAll(":scope > .card, :scope > .g > .card, :scope > .g > .kpi");
+    gsap.fromTo(items,{opacity:0,y:14},{opacity:1,y:0,duration:.55,stagger:.05,ease:"power3.out",overwrite:true});
+  },[k]);
+  return <div ref={ref}>{children}</div>;
+}
+function Parallax({children}){
+  const ref=useRef();
+  useEffect(()=>{
+    const el=ref.current; if(!el) return;
+    const setters=[...el.querySelectorAll(".blob")].map((b,i)=>({
+      x:gsap.quickTo(b,"x",{duration:.9,ease:"power3.out"}),
+      y:gsap.quickTo(b,"y",{duration:.9,ease:"power3.out"}),f:(i+1)*14}));
+    const move=e=>{const nx=(e.clientX/window.innerWidth-.5),ny=(e.clientY/window.innerHeight-.5);
+      setters.forEach(s=>{s.x(nx*s.f*-2);s.y(ny*s.f*-2)})};
+    window.addEventListener("mousemove",move);
+    return()=>window.removeEventListener("mousemove",move);
+  },[]);
+  return <div ref={ref} style={{position:"absolute",inset:0,overflow:"hidden",zIndex:0}}>{children}</div>;
+}
+
+/* ARVI. wordmark */
+const Wordmark=({size=15})=>(
+  <span className="wordmark" style={{fontSize:size}}>AR<span className="v">V</span>I<span className="d">.</span></span>
+);
+
+/* ─────────── API ─────────── */
+const API={
+  live:()=>!!CONFIG.SHEET_API,
+  async load(){
+    if(!API.live()) return {data:JSON.parse(JSON.stringify(SEED))};
+    const r=await fetch(CONFIG.SHEET_API+"?action=getAll");
+    const j=await r.json();
+    if(!j.ok) throw new Error(j.error||"Sheet returned an error");
+    if(!j.data.settings) j.data.settings={};
+    return {data:j.data};
+  },
+  async push(action,payload){
+    if(!API.live()) return {ok:true,demo:true};
+    const r=await fetch(CONFIG.SHEET_API,{method:"POST",redirect:"follow",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,payload})});
+    return await r.json();
+  },
+  async ping(){
+    const t0=performance.now();
+    const r=await fetch(CONFIG.SHEET_API+"?action=ping");
+    const j=await r.json();
+    return {...j,ms:Math.round(performance.now()-t0)};
+  }
+};
+
+/* ════════════ ROOT ════════════ */
+function Root(){
+  const [theme,setTheme]=usePersistedState("theme","light");
+  const [user,setUser]=useState(null);
+  const [db,setDb]=useState(null);
+  const [err,setErr]=useState(null);
+  const [loading,setLoading]=useState(true);
+  const [resumed,setResumed]=useState(false);
+
+  useEffect(()=>{document.body.setAttribute("data-t",theme)},[theme]);
+
+  useEffect(()=>{
+    API.load().then(({data})=>{
+      // Restore the previous session if it hasn't expired and
+      // that person still exists in the Team sheet.
+      const prev=STORE.session();
+      if(prev && data.team.some(t=>t.id===prev)){ setUser(prev); setResumed(true); }
+      setDb(data); setLoading(false);
+    }).catch(e=>{
+      const fallback=JSON.parse(JSON.stringify(SEED));
+      const prev=STORE.session();
+      if(prev && fallback.team.some(t=>t.id===prev)){ setUser(prev); setResumed(true); }
+      setErr(e.message||String(e)); setDb(fallback); setLoading(false);
+    });
+    if("serviceWorker" in navigator && location.protocol.startsWith("http"))
+      navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  },[]);
+
+  const signIn=id=>{ STORE.signIn(id); setUser(id); setResumed(false); };
+  const signOut=()=>{ STORE.signOut(); setUser(null); setResumed(false); };
+
+  if(loading) return <Splash/>;
+  if(!user) return <Lock team={db.team} settings={db.settings||{}} onIn={signIn} theme={theme} setTheme={setTheme} err={err}/>;
+  return <App db={db} setDb={setDb} me={user} logout={signOut} theme={theme} setTheme={setTheme} err={err} resumed={resumed}/>;
+}
+
+function Splash(){
+  const ref=useRef();
+  useEffect(()=>{gsap.fromTo(ref.current,{opacity:0,scale:.94},{opacity:1,scale:1,duration:.6,ease:"power3.out"})},[]);
+  return(
+  <div className="lock"><div className="lockin" ref={ref}>
+    <div className="bigmark"><Wordmark size={52}/></div>
+    <div className="tl">{API.live()?"Connecting to Google Sheets…":"Starting up…"}</div>
+  </div></div>);
+}
+
+/* ════════════ LOGIN ════════════ */
+function Lock({team,settings,onIn,theme,setTheme,err}){
+  const [sel,setSel]=useState(null);
+  const [pin,setPin]=useState(["","","",""]);
+  const [bad,setBad]=useState(false);
+  const refs=[useRef(),useRef(),useRef(),useRef()];
+  const boxRef=useRef();
+
+  useEffect(()=>{gsap.fromTo(boxRef.current,{opacity:0,y:18},{opacity:1,y:0,duration:.7,ease:"power3.out"})},[]);
+  useEffect(()=>{if(sel)setTimeout(()=>refs[0].current&&refs[0].current.focus(),120)},[sel]);
+
+  const type=(i,v)=>{
+    if(!/^\d?$/.test(v))return;
+    const p=[...pin];p[i]=v;setPin(p);setBad(false);
+    if(v&&i<3)refs[i+1].current.focus();
+    if(p.every(x=>x)){
+      const u=team.find(t=>t.id===sel);
+      if(p.join("")===String(u.pin)) setTimeout(()=>onIn(u.id),160);
+      else {setBad(true);setTimeout(()=>{setPin(["","","",""]);setBad(false);refs[0].current.focus()},480)}
+    }
+  };
+  const back=(i,e)=>{if(e.key==="Backspace"&&!pin[i]&&i>0)refs[i-1].current.focus()};
+
+  return(
+  <div className="lock">
+    <Parallax>
+      <i className="blob" style={{width:460,height:460,background:"#F93C10",top:-150,left:-110,opacity:.20}}/>
+      <i className="blob" style={{width:400,height:400,background:"#6C5CE7",bottom:-140,right:-80,opacity:.14}}/>
+    </Parallax>
+    <button className="ib" style={{position:"fixed",top:22,right:22,zIndex:5}} onClick={()=>setTheme(theme==="light"?"dark":"light")}>{theme==="light"?"🌙":"☀️"}</button>
+    <div className="lockin" ref={boxRef}>
+      {settings.logoUrl
+        ? <img src={settings.logoUrl} alt="" style={{maxHeight:64,marginBottom:10}}/>
+        : <div className="bigmark"><Wordmark size={52}/></div>}
+      <div className="tl">{sel?"Enter your 4-digit passcode":(settings.brandName||CONFIG.COMPANY)+" · Business OS"}</div>
+
+      {!sel ? (
+        <div className="users">
+          {team.map(t=>(
+            <div className="us" key={t.id} onClick={()=>setSel(t.id)}>
+              <div className="av" style={{background:t.bg}}>{t.em}</div>
+              <b>{t.name}</b><span>{String(t.role).split("·")[0].trim()}</span>
+            </div>))}
+        </div>
+      ):(
+        <>
+          <div className="us on" style={{margin:"0 auto 22px",width:120}}>
+            <div className="av" style={{background:team.find(t=>t.id===sel).bg}}>{team.find(t=>t.id===sel).em}</div>
+            <b>{team.find(t=>t.id===sel).name}</b><span>{team.find(t=>t.id===sel).role}</span>
+          </div>
+          <div className={"pin"+(bad?" shk":"")}>
+            {pin.map((v,i)=>(
+              <input key={i} ref={refs[i]} value={v} type="password" inputMode="numeric" maxLength="1"
+                style={bad?{borderColor:"var(--red)",boxShadow:"0 0 0 3.5px rgba(217,48,37,.2)"}:{}}
+                onChange={e=>type(i,e.target.value)} onKeyDown={e=>back(i,e)}/>))}
+          </div>
+          {bad&&<div style={{color:"var(--red)",fontSize:13,fontWeight:800,marginBottom:12}}>Wrong passcode — try again</div>}
+          <button className="btn" onClick={()=>{setSel(null);setPin(["","","",""])}}>← Back</button>
+        </>
+      )}
+
+      <div style={{marginTop:34,fontSize:12,fontWeight:700,color:"var(--ink3)",display:"flex",alignItems:"center",justifyContent:"center",gap:7}}>
+        <span className="dot" style={{background:API.live()?"var(--grn)":"var(--ylw)"}}/>
+        {API.live()?"Connected to Google Sheets":"Demo mode — data resets on refresh"}
+      </div>
+      {err&&(
+        <div style={{marginTop:10,fontSize:11.5,fontWeight:700,color:"var(--red)",maxWidth:380,margin:"10px auto 0",lineHeight:1.5}}>
+          Sheet error: {err}
+          {String(err).toLowerCase().includes("fetch")&&
+            <div style={{marginTop:4,color:"var(--ink3)"}}>Usually means the app was opened as a local file. Host it online — see the setup guide.</div>}
+        </div>)}
+    </div>
+  </div>);
+}
+
+/* ════════════ APP ════════════ */
+function App({db,setDb,me,logout,theme,setTheme,err,resumed}){
+  const [view,setView]=usePersistedState("view","home");
+  const [toasts,setToasts]=useState([]);
+  const [conf,setConf]=useState([]);
+  const [modal,setModal]=useState(null);
+  const [sync,setSync]=useState("idle");
+  const [search,setSearch]=useState("");
+  const [showStatus,setShowStatus]=useState(false);
+  const [ping,setPing]=useState(null);
+  const contentRef=useRef();
+
+  const TEAM=db.team;
+  const SET=db.settings||{};
+  const T=useCallback(id=>TEAM.find(t=>t.id===id)||TEAM[0],[TEAM]);
+  const {projects,expenses,tasks,rewards,moments}=db;
+  const isAdmin=String((T(me)||{}).admin||"").toLowerCase()==="yes";
+
+  /* Admin is gated — if a non-admin has "admin" saved as their last
+     view (or lost access), don't strand them on a locked screen. */
+  useEffect(()=>{ if(view==="admin"&&!isAdmin) setView("home") },[view,isAdmin]);
+
+  /* Restore scroll position per view, then remember it as they scroll. */
+  useEffect(()=>{
+    const el=contentRef.current; if(!el) return;
+    gsap.fromTo(el,{opacity:0,y:10},{opacity:1,y:0,duration:.45,ease:"power3.out"});
+    const saved=(STORE.read().scroll||{})[view]||0;
+    requestAnimationFrame(()=>{ el.scrollTop=saved; });
+    let t=null;
+    const onScroll=()=>{
+      clearTimeout(t);
+      t=setTimeout(()=>{
+        const s=STORE.read();
+        STORE.write({scroll:{...(s.scroll||{}),[view]:el.scrollTop}});
+      },220);
+    };
+    el.addEventListener("scroll",onScroll,{passive:true});
+    return()=>{ clearTimeout(t); el.removeEventListener("scroll",onScroll) };
+  },[view]);
+
+  /* Keep the 30-day session window rolling while they're active. */
+  useEffect(()=>{
+    STORE.touch();
+    const iv=setInterval(()=>STORE.touch(),120000);
+    return()=>clearInterval(iv);
+  },[view]);
+
+  const toast=(em,t,s)=>{const id=Date.now()+Math.random();
+    setToasts(x=>[...x,{id,em,t,s}]);setTimeout(()=>setToasts(x=>x.filter(y=>y.id!==id)),3600)};
+
+  /* Tell them we picked up where they left off — once, on resume. */
+  const greeted=useRef(false);
+  useEffect(()=>{
+    if(resumed&&!greeted.current){
+      greeted.current=true;
+      const label=(TT[view]||["your dashboard"])[0];
+      setTimeout(()=>toast("👋","Welcome back, "+T(me).name,"Picked up on "+label),500);
+    }
+  },[resumed]);
+  const party=()=>{
+    const E=["⭐","🎉","🍫","✨","🎊","💥","🌟"];
+    setConf(Array.from({length:26},(_,i)=>({id:Date.now()+i,e:E[i%E.length],l:Math.random()*100,s:16+Math.random()*14})));
+    requestAnimationFrame(()=>{
+      document.querySelectorAll(".conf i").forEach(el=>{
+        gsap.fromTo(el,{y:"-10vh",rotate:0,opacity:1},
+          {y:"110vh",rotate:600+Math.random()*200,opacity:0,duration:2.2+Math.random()*.8,delay:Math.random()*.5,ease:"power1.in"});
+      });
+    });
+    setTimeout(()=>setConf([]),3200);
+  };
+  const save=async(action,payload,patch)=>{
+    setDb(d=>patch(d));
+    if(!API.live())return;
+    setSync("saving");
+    try{const r=await API.push(action,payload);setSync(r.ok?"saved":"error")}
+    catch(e){setSync("error");toast("⚠️","Couldn't save to Sheets",e.message)}
+    setTimeout(()=>setSync("idle"),2200);
+  };
+  const testConnection=async()=>{
+    if(!API.live()){toast("🟡","Demo mode","No Sheet URL configured");return}
+    try{const r=await API.ping();setPing(r);toast("🟢","Connected",r.ms+"ms round trip")}
+    catch(e){setPing({ok:false,error:e.message});toast("🔴","Ping failed",e.message)}
+  };
+
+  const M=useMemo(()=>{
+    const contracted=projects.reduce((s,p)=>s+ +p.value,0);
+    const received=projects.reduce((s,p)=>s+ +p.received,0);
+    const spent=expenses.reduce((s,e)=>s+ +e.amt,0);
+    const mine=projects.reduce((s,p)=>s+p.received*((p.split||{})[me]||0)/100,0);
+    const stars=Object.fromEntries(TEAM.map(t=>[t.id,rewards.filter(r=>r.to===t.id).length]));
+    const points=Object.fromEntries(TEAM.map(t=>[t.id,rewards.filter(r=>r.to===t.id).reduce((s,r)=>s+pts(r.kind),0)]));
+    const byCat={};expenses.forEach(e=>byCat[e.cat]=(byCat[e.cat]||0)+ +e.amt);
+    return {contracted,received,pending:contracted-received,spent,net:received-spent,mine,stars,points,byCat,
+      byClient:[...projects].sort((a,b)=>b.value-a.value),burn:received?spent/received*100:0,
+      ongoing:projects.filter(p=>p.status==="Ongoing").length,upcoming:projects.filter(p=>p.status==="Upcoming").length};
+  },[projects,expenses,rewards,me,TEAM]);
+
+  const trend=useMemo(()=>{
+    const months=["Feb","Mar","Apr","May","Jun","Jul"];
+    const inMap={},outMap={};
+    projects.forEach(p=>{if(p.received>0){const m=monthKey(p.start);inMap[m]=(inMap[m]||0)+ +p.received}});
+    expenses.forEach(e=>{const m=monthKey(e.date);outMap[m]=(outMap[m]||0)+ +e.amt});
+    return months.map(m=>({m,in:inMap[m]||0,out:outMap[m]||0}));
+  },[projects,expenses]);
+
+  const insights=useMemo(()=>{
+    const o=[],top=M.byClient[0];if(!top)return o;
+    o.push({em:"🏆",c:"var(--arvi)",k:"Revenue concentration",t:`${top.client} is ${Math.round(top.value/M.contracted*100)}% of your total book (${short(top.value)}). Landing one more client this size de-risks Arvi significantly.`});
+    if(M.pending>0)o.push({em:"⏳",c:"var(--ylw)",k:"Cash locked up",t:`${short(M.pending)} is contracted but not received — ${Math.round(M.pending/M.contracted*100)}% of the book. Chase milestone invoices this week.`});
+    const risky=projects.filter(p=>p.status==="Ongoing"&&p.health<65);
+    if(risky.length)o.push({em:"⚠️",c:"var(--red)",k:"Project at risk",t:`${risky[0].client} — ${risky[0].name} is at ${risky[0].health}% health with ${days(risky[0].due)} days left. Needs attention before it slips.`});
+    o.push({em:"💸",c:"var(--vio)",k:"Burn rate",t:`Spent ${short(M.spent)} against ${short(M.received)} received — a ${Math.round(M.burn)}% burn. Healthy for a studio; past 45% needs a look.`});
+    const cats=Object.entries(M.byCat).sort((a,b)=>b[1]-a[1]);
+    if(cats.length)o.push({em:"📊",c:"var(--cy)",k:"Biggest expense line",t:`${cats[0][0]} leads at ${short(cats[0][1])} (${Math.round(cats[0][1]/M.spent*100)}% of spend). ${cats[0][0]==="Team & Culture"?"Money well spent — morale compounds.":"Worth a review next month."}`});
+    const late=tasks.filter(t=>t.status!=="done"&&days(t.due)<3);
+    if(late.length)o.push({em:"🔥",c:"var(--red)",k:"Deadline pressure",t:`${late.length} task${late.length>1?"s":""} due within 3 days — starting with "${late[0].title}" (${T(late[0].who).name}).`});
+    const lead=Object.entries(M.points).sort((a,b)=>b[1]-a[1])[0];
+    if(lead)o.push({em:"⭐",c:"var(--ylw)",k:"Culture pulse",t:`${T(lead[0]).name} leads the wall with ${lead[1]} points. ${rewards.length} moments of appreciation logged — keep the streak alive.`});
+    o.push({em:"📈",c:"var(--grn)",k:"Pipeline outlook",t:`${short(projects.filter(p=>p.status==="Upcoming").reduce((s,p)=>s+ +p.value,0))} in upcoming work across ${M.upcoming} projects. If both convert, Arvi doubles current revenue.`});
+    return o;
+  },[M,projects,tasks,rewards,T]);
+
+  const finishTask=t=>{
+    save("completeTask",{id:t.id},d=>({...d,tasks:d.tasks.map(y=>y.id===t.id?{...y,status:"done",done:TODAY}:y)}));
+    toast("✅","Task completed!",`"${t.title}"`);party();
+  };
+  const moveTask=(t,s)=>save("moveTask",{id:t.id,status:s},d=>({...d,tasks:d.tasks.map(y=>y.id===t.id?{...y,status:s}:y)}));
+  const giveReward=(to,kind,msg)=>{
+    const r={id:Date.now(),to,from:me,kind,date:TODAY,msg:msg||(kind==="star"?"Great work!":"You earned this 🍫")};
+    save("addReward",r,d=>({...d,rewards:[r,...d.rewards]}));
+    toast(kind==="star"?"⭐":"🍫",`+${pts(kind)} points → ${T(to).name}`,r.msg);party();
+  };
+  const saveSettings=vals=>{
+    save("saveSettings",vals,d=>({...d,settings:{...d.settings,...vals}}));
+    toast("💾","Settings saved",Object.keys(vals).length+" field(s) updated");
+  };
+
+  const NAV=[
+    {g:"Overview",items:[{k:"home",e:"🏠",l:"Dashboard"},{k:"insights",e:"💡",l:"Insights"}]},
+    {g:"Money",items:[{k:"projects",e:"📁",l:"Projects"},{k:"money",e:"💰",l:"Revenue Split"},{k:"expenses",e:"🧾",l:"Expenses"}]},
+    {g:"Work",items:[{k:"tasks",e:"✅",l:"Task Board",n:tasks.filter(t=>t.status!=="done").length}]},
+    {g:"Culture",items:[{k:"wall",e:"⭐",l:"Recognition"},{k:"moments",e:"📸",l:"Moments"},{k:"team",e:"👥",l:"Team"}]},
+    {g:"Business",items:[{k:"admin",e:"⚙️",l:"Admin Settings"}]},
+  ];
+  const TT={home:["Dashboard","Everything about Arvi, at a glance"],insights:["Insights","Auto-generated reads on your business"],
+    projects:["Projects","Who's paying us, and for what"],money:["Revenue Split","How every rupee gets divided"],
+    expenses:["Expenses","Where the money goes"],tasks:["Task Board","Who's doing what, right now"],
+    wall:["Recognition","Stars, chocolates and Arvi points"],moments:["Moments","The stuff worth remembering"],
+    team:["Team","Portfolio, performance, trajectory"],admin:["Admin Settings","Company records, IDs and compliance"]};
+
+  const searchResults=useMemo(()=>{
+    if(!search.trim())return null;
+    const q=search.toLowerCase();
+    return {Projects:projects.filter(p=>p.client.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)).slice(0,4),
+      Tasks:tasks.filter(t=>t.title.toLowerCase().includes(q)).slice(0,4),
+      Team:TEAM.filter(t=>t.name.toLowerCase().includes(q)||String(t.role).toLowerCase().includes(q))};
+  },[search,projects,tasks,TEAM]);
+
+  const P={db,M,T,TEAM,me,view,setView,setModal,toast,party,save,finishTask,moveTask,giveReward,insights,trend,
+           projects,expenses,tasks,rewards,moments,SET,saveSettings,isAdmin,err,ping,testConnection};
+
+  return(
+  <div className="app">
+    <aside className="sidebar">
+      <div className="brand">
+        <div className="mk"><span>A</span><i/></div>
+        <div className="tx"><b><Wordmark size={15}/></b><span>Business OS</span></div>
+      </div>
+      {NAV.map(g=>(
+        <div key={g.g}>
+          <div className="navgrp">{g.g}</div>
+          {g.items.map(i=>(
+            <div key={i.k} className={"navi"+(view===i.k?" on":"")} onClick={()=>setView(i.k)}>
+              {view===i.k&&<div className="navpill"/>}
+              <em>{i.e}</em>{i.l}{i.n?<span className="n">{i.n}</span>:null}
+            </div>))}
+        </div>))}
+      <div className="sidefoot">
+        <div className="netcard" onClick={()=>setView("money")}>
+          <div className="top"><span className="dot" style={{background:M.net>=0?"var(--grn)":"var(--red)"}}/>NET POSITION</div>
+          <div className="amt" style={{color:M.net>=0?"var(--grn)":"var(--red)"}}><Money v={M.net} s/></div>
+          <div className="sub">{short(M.received)} in · {short(M.spent)} out</div>
+        </div>
+      </div>
+    </aside>
+
+    <div className="main">
+      <header className="topbar">
+        <div><h1 className="hm">{TT[view][0]}</h1><div className="sub hm">{TT[view][1]}</div></div>
+        <div className="sp"/>
+        <div className="searchbox hm">
+          <span style={{fontSize:13}}>🔍</span>
+          <input placeholder="Search projects, tasks, team…" value={search} onChange={e=>setSearch(e.target.value)}/>
+          {!search&&<span className="kbd">/</span>}
+        </div>
+        <button className="ib" onClick={()=>setTheme(theme==="light"?"dark":"light")}>{theme==="light"?"🌙":"☀️"}</button>
+        <div className="statuspill" onClick={()=>{setShowStatus(s=>!s);if(API.live())testConnection()}}>
+          <span className="dot" style={{background:sync==="saving"?"var(--ylw)":sync==="error"?"var(--red)":API.live()?"var(--grn)":"var(--ylw)"}}/>
+          <span className="hm">{API.live()?"Sheets":"Demo"}</span>
+        </div>
+        <div className="who" onClick={logout}>
+          <div className="av" style={{background:T(me).bg,width:27,height:27,fontSize:13}}>{T(me).em}</div>
+          <div className="hm" style={{lineHeight:1.15,textAlign:"left"}}>
+            <b style={{fontSize:12.5,display:"block"}}>{T(me).name}</b>
+            <span style={{fontSize:10.5,fontWeight:700,color:"var(--ink3)"}}>Sign out</span>
+          </div>
+        </div>
+
+        {search.trim()&&searchResults&&(
+          <div className="results">
+            {Object.values(searchResults).every(v=>!v.length)&&<div className="emp" style={{padding:20}}>No matches</div>}
+            {Object.entries(searchResults).map(([grp,items])=>items.length>0&&(
+              <div key={grp}>
+                <div className="rgrp">{grp}</div>
+                {items.map((it,idx)=>(
+                  <div className="ritem" key={idx} onClick={()=>{setView(grp==="Projects"?"projects":grp==="Tasks"?"tasks":"team");setSearch("")}}>
+                    <span style={{fontSize:16}}>{grp==="Projects"?"📁":grp==="Tasks"?"✅":it.em}</span>
+                    <div><b>{it.client||it.title||it.name}</b><span>{it.name&&it.client?it.name:it.role||""}</span></div>
+                  </div>))}
+              </div>))}
+          </div>)}
+        {showStatus&&(
+          <div className="results" style={{width:300}}>
+            <div className="rgrp">Connection</div>
+            <div style={{padding:"6px 10px 10px",fontSize:12.5,fontWeight:700,lineHeight:1.7}}>
+              <div>Mode: <b style={{color:API.live()?"var(--grn)":"var(--ylw)"}}>{API.live()?"Google Sheets":"Demo data"}</b></div>
+              {ping&&ping.ok&&<div>Latency: <b>{ping.ms}ms</b></div>}
+              {ping&&!ping.ok&&<div style={{color:"var(--red)"}}>Error: {ping.error}</div>}
+              {err&&<div style={{color:"var(--red)",marginTop:4}}>Load error: {err}</div>}
+              <button className="btn s" style={{marginTop:8,width:"100%",justifyContent:"center"}} onClick={testConnection}>Test connection</button>
+            </div>
+          </div>)}
+      </header>
+
+      <div className="content" ref={contentRef} onClick={()=>showStatus&&setShowStatus(false)}>
+        <Reveal k={view}>
+          {err&&<div className="card" style={{marginBottom:15,borderColor:"var(--red)",display:"flex",gap:11,alignItems:"center"}}>
+            <span style={{fontSize:19}}>⚠️</span>
+            <div><b style={{fontSize:13}}>Running on demo data</b>
+            <div style={{fontSize:12,fontWeight:700,color:"var(--ink3)"}}>{err}</div></div>
+          </div>}
+          {view==="home"&&<Home {...P}/>}
+          {view==="insights"&&<Insights {...P}/>}
+          {view==="projects"&&<Projects {...P}/>}
+          {view==="money"&&<Split {...P}/>}
+          {view==="expenses"&&<Expenses {...P}/>}
+          {view==="tasks"&&<Board {...P}/>}
+          {view==="wall"&&<Wall {...P}/>}
+          {view==="moments"&&<Moments {...P}/>}
+          {view==="team"&&<Team {...P}/>}
+          {view==="admin"&&<Admin {...P}/>}
+        </Reveal>
+      </div>
+    </div>
+
+    <nav className="mob">
+      {[{k:"home",e:"🏠",l:"Home"},{k:"projects",e:"📁",l:"Projects"},{k:"tasks",e:"✅",l:"Tasks"},{k:"expenses",e:"🧾",l:"Money"},{k:"admin",e:"⚙️",l:"Admin"}].map(i=>(
+        <a key={i.k} className={view===i.k?"on":""} onClick={()=>setView(i.k)}><em>{i.e}</em>{i.l}</a>))}
+    </nav>
+
+    <div className="toast">{toasts.map(t=><div className="tst" key={t.id}><em>{t.em}</em><div><b>{t.t}</b><small>{t.s}</small></div></div>)}</div>
+    <div className="conf">{conf.map(c=><i key={c.id} style={{left:c.l+"%",top:"-8%",fontSize:c.s+"px"}}>{c.e}</i>)}</div>
+
+    {modal==="project"&&<ProjModal TEAM={TEAM} close={()=>setModal(null)} add={p=>{save("addProject",p,d=>({...d,projects:[p,...d.projects]}));toast("📁","Project added",`${p.client} — ${short(p.value)}`);party()}}/>}
+    {modal==="expense"&&<ExpModal TEAM={TEAM} close={()=>setModal(null)} add={e=>{save("addExpense",e,d=>({...d,expenses:[e,...d.expenses]}));toast("🧾","Expense logged",`${e.title} — ${inr(e.amt)}`)}}/>}
+    {modal==="task"&&<TaskModal TEAM={TEAM} projects={projects} close={()=>setModal(null)} add={t=>{save("addTask",t,d=>({...d,tasks:[t,...d.tasks]}));toast("✅","Task assigned",`${T(t.who).name} → ${t.title}`)}}/>}
+  </div>);
+}
+
+/* ─────────── SHARED ─────────── */
+const Kpi=({ic,c,lb,v,sb})=>(
+  <div className="card kpi">
+    <div className="ic" style={{background:c+"1E",color:c}}>{ic}</div>
+    <div className="lb">{lb}</div><div className="vl">{v}</div><div className="sb">{sb}</div>
+  </div>);
+const Seg=({opts,val,set})=>(
+  <div className="seg">{opts.map(o=><a key={o.v} className={val===o.v?"on":""} onClick={()=>set(o.v)}>{o.l}</a>)}</div>);
+
+function TrendChart({data}){
+  const ref=useRef();
+  const W=560,H=170,PAD=8;
+  const maxV=Math.max(1,...data.flatMap(d=>[d.in,d.out]));
+  const stepX=(W-PAD*2)/Math.max(1,data.length-1);
+  const pt=(v,i)=>[PAD+i*stepX,H-PAD-(v/maxV)*(H-PAD*2)];
+  const path=k=>data.map((d,i)=>pt(d[k],i)).map((p,i)=>(i===0?"M":"L")+p[0]+","+p[1]).join(" ");
+  const area=k=>{const ps=data.map((d,i)=>pt(d[k],i));
+    return "M"+ps[0][0]+","+H+" "+ps.map(p=>"L"+p[0]+","+p[1]).join(" ")+" L"+ps[ps.length-1][0]+","+H+" Z"};
+  useEffect(()=>{
+    if(!ref.current)return;
+    ref.current.querySelectorAll(".ln").forEach(p=>{
+      const len=p.getTotalLength();
+      gsap.set(p,{strokeDasharray:len,strokeDashoffset:len});
+      gsap.to(p,{strokeDashoffset:0,duration:1.3,ease:"power3.out",delay:.1});
+    });
+    gsap.fromTo(ref.current.querySelectorAll(".ar"),{opacity:0},{opacity:1,duration:1,delay:.3});
+    gsap.fromTo(ref.current.querySelectorAll(".dt"),{scale:0},{scale:1,duration:.4,stagger:.06,delay:.9,ease:"back.out(2)"});
+  },[data]);
+  return(
+  <div className="chartwrap">
+    <svg ref={ref} viewBox={"0 0 "+W+" "+H} width="100%" height="100%" preserveAspectRatio="none" style={{overflow:"visible"}}>
+      <defs>
+        <linearGradient id="gIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0F9E4F" stopOpacity=".26"/><stop offset="100%" stopColor="#0F9E4F" stopOpacity="0"/></linearGradient>
+        <linearGradient id="gOut" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#F93C10" stopOpacity=".22"/><stop offset="100%" stopColor="#F93C10" stopOpacity="0"/></linearGradient>
+      </defs>
+      <path className="ar" d={area("in")} fill="url(#gIn)"/>
+      <path className="ar" d={area("out")} fill="url(#gOut)"/>
+      <path className="ln" d={path("in")} fill="none" stroke="#0F9E4F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path className="ln" d={path("out")} fill="none" stroke="#F93C10" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/>
+      {data.map((d,i)=>{const q=pt(d.in,i);return <circle className="dt" key={"i"+i} cx={q[0]} cy={q[1]} r="3.6" fill="#0F9E4F"/>})}
+      {data.map((d,i)=>{const q=pt(d.out,i);return <circle className="dt" key={"o"+i} cx={q[0]} cy={q[1]} r="3.6" fill="#F93C10"/>})}
+    </svg>
+    <div style={{display:"flex",justifyContent:"space-between",marginTop:6}}>
+      {data.map(d=><span key={d.m} style={{fontSize:10.5,fontWeight:800,color:"var(--ink3)"}}>{d.m}</span>)}
+    </div>
+  </div>);
+}
+
+function Carousel({items,render}){
+  const track=useRef();
+  const [idx,setIdx]=useState(0);
+  const go=i=>{
+    const c=Math.max(0,Math.min(items.length-1,i));setIdx(c);
+    const el=track.current;if(!el)return;
+    const s=el.children[c];
+    if(s)gsap.to(el,{scrollLeft:s.offsetLeft-8,duration:.55,ease:"power3.out"});
+  };
+  useEffect(()=>{
+    const el=track.current;if(!el)return;
+    const onScroll=()=>{let best=0,bd=Infinity;
+      [...el.children].forEach((ch,i)=>{const d=Math.abs(ch.offsetLeft-el.scrollLeft);if(d<bd){bd=d;best=i}});
+      setIdx(best)};
+    el.addEventListener("scroll",onScroll,{passive:true});
+    return()=>el.removeEventListener("scroll",onScroll);
+  },[]);
+  return(
+  <div className="carowrap">
+    <div className="caronav l" onClick={()=>go(idx-1)}>‹</div>
+    <div className="caronav r" onClick={()=>go(idx+1)}>›</div>
+    <div className="caro" ref={track}>{items.map((it,i)=><div className="cslide" key={i}>{render(it,i)}</div>)}</div>
+    <div className="carodots">{items.map((_,i)=><i key={i} className={i===idx?"on":""} onClick={()=>go(i)}/>)}</div>
+  </div>);
+}
+
+/* ─────────── DASHBOARD ─────────── */
+function Home({M,T,me,setView,insights,projects,tasks,rewards,finishTask,trend}){
+  const mine=tasks.filter(t=>t.who===me&&t.status!=="done").slice(0,4);
+  const h=new Date().getHours(),greet=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+  return(<>
+    <div className="card" style={{marginBottom:15,display:"flex",alignItems:"center",gap:16,flexWrap:"wrap"}}>
+      <div className="av" style={{width:48,height:48,fontSize:23,background:T(me).bg}}>{T(me).em}</div>
+      <div style={{flex:1,minWidth:190}}>
+        <div style={{fontSize:19,fontWeight:800,letterSpacing:"-.035em"}}>{greet}, {T(me).name}</div>
+        <div style={{fontSize:12.5,fontWeight:700,color:"var(--ink3)",marginTop:2}}>
+          {M.ongoing} projects running · {tasks.filter(t=>t.who===me&&t.status!=="done").length} tasks pending · {M.points[me]} points
+        </div>
+      </div>
+      <div style={{display:"flex",gap:8}}>
+        <button className="btn p" onClick={()=>setView("tasks")}>My tasks</button>
+        <button className="btn" onClick={()=>setView("insights")}>Insights</button>
+      </div>
+    </div>
+    <div className="g g4" style={{marginBottom:15}}>
+      <Kpi ic="💰" c="#0F9E4F" lb="Received" v={<Money v={M.received} s/>} sb={"of "+short(M.contracted)+" contracted"}/>
+      <Kpi ic="⏳" c="#A87A00" lb="Pending" v={<Money v={M.pending} s/>} sb={M.contracted?Math.round(M.pending/M.contracted*100)+"% still to collect":"—"}/>
+      <Kpi ic="🧾" c="#6C5CE7" lb="Expenses" v={<Money v={M.spent} s/>} sb={Math.round(M.burn)+"% burn rate"}/>
+      <Kpi ic="🪙" c="#F93C10" lb={T(me).name+"'s share"} v={<Money v={M.mine} s/>} sb="earned so far"/>
+    </div>
+    <div className="g g32" style={{marginBottom:15}}>
+      <div className="card">
+        <div className="h2">Cash flow trend <span className="tag">6 MONTHS</span></div>
+        <div className="sub">Green = received, vermillion = spent</div>
+        <TrendChart data={trend}/>
+      </div>
+      <div className="card">
+        <div className="h2">Active projects</div>
+        <div className="sub">Health = timeline + payments + progress</div>
+        {projects.filter(p=>p.status!=="Completed").slice(0,3).map(p=>(
+          <div key={p.id} style={{marginBottom:13}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:5}}>
+              <div style={{fontSize:12.5,fontWeight:800,letterSpacing:"-.02em"}}>{p.client}</div>
+              <span className={"chip "+(p.status==="Ongoing"?"c-on":"c-up")}>{p.status}</span>
+            </div>
+            <div className="bar"><i style={{width:p.health+"%",background:p.health>75?"#0F9E4F":p.health>60?"#A87A00":"#D93025"}}/></div>
+            <div style={{display:"flex",justifyContent:"space-between",fontSize:10.5,fontWeight:700,color:"var(--ink3)",marginTop:4}}>
+              <span>{short(p.value)}</span><span>{p.health}%</span>
+            </div>
+          </div>))}
+      </div>
+    </div>
+    <div className="g g23" style={{marginBottom:15}}>
+      <div className="card">
+        <div className="h2">What's happening <span className="tag live">AUTO</span></div>
+        <div className="sub">Recalculated live from projects, expenses and tasks</div>
+        {insights.slice(0,4).map((i,n)=>(
+          <div className="ins" key={n}>
+            <div className="b" style={{background:"rgba(249,60,16,.10)",color:i.c}}>{i.em}</div>
+            <div><small style={{color:i.c}}>{i.k}</small><p>{i.t}</p></div>
+          </div>))}
+        <button className="btn s" style={{marginTop:5}} onClick={()=>setView("insights")}>All {insights.length} insights →</button>
+      </div>
+      <div className="card">
+        <div className="h2">Recent recognition</div><div className="sub">Latest appreciation across the team</div>
+        {rewards.slice(0,5).map(r=>(
+          <div className="row" key={r.id}>
+            <div className="av" style={{background:T(r.to).bg,width:32,height:32,fontSize:15}}>{T(r.to).em}</div>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:12.5,fontWeight:800}}>{T(r.from).name} → {T(r.to).name} {r.kind==="star"?"⭐":"🍫"}</div>
+              <div style={{fontSize:11,fontWeight:650,color:"var(--ink3)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{r.msg}</div>
+            </div>
+            <span className="chip c-a">+{pts(r.kind)}</span>
+          </div>))}
+      </div>
+    </div>
+    <div className="card">
+      <div className="h2">Your tasks</div><div className="sub">Assigned to {T(me).name}</div>
+      <div className="g g2">
+        {mine.length?mine.map(t=>(
+          <div className="tk" key={t.id}>
+            <div style={{display:"flex",gap:10,alignItems:"flex-start"}}>
+              <div style={{flex:1}}>
+                <div className="tt">{t.title}</div>
+                <div className="tm">
+                  <span className={"chip "+(t.pri==="high"?"c-r":t.pri==="med"?"c-w":"c-dn")}>{t.pri}</span>
+                  <span>{fdate(t.due)}</span>{t.proj&&<span>{t.proj}</span>}
+                </div>
+              </div>
+              <button className="btn s p" onClick={()=>finishTask(t)}>Done</button>
+            </div>
+          </div>)):<div className="emp"><div>🎉</div>All clear — nothing pending</div>}
+      </div>
+    </div>
+  </>);
+}
+
+/* ─────────── INSIGHTS ─────────── */
+function Insights({insights,M}){
+  return(<>
+    <div className="card" style={{marginBottom:15}}>
+      <div className="h2">Business intelligence <span className="tag live">LIVE</span></div>
+      <div className="sub">Computed from your actual data — add a project or expense and these change</div>
+      {insights.map((i,n)=>(
+        <div className="ins" key={n} style={{padding:"14px 15px"}}>
+          <div className="b" style={{background:"rgba(249,60,16,.10)",color:i.c,width:32,height:32,fontSize:16}}>{i.em}</div>
+          <div><small style={{color:i.c}}>{i.k}</small><p style={{fontSize:13.2}}>{i.t}</p></div>
+        </div>))}
+    </div>
+    <div className="g g2">
+      <div className="card">
+        <div className="h2">Revenue concentration</div><div className="sub">How dependent Arvi is on each client</div>
+        {M.byClient.map(p=>{const pc=p.value/M.contracted*100;return(
+          <div key={p.id} style={{marginBottom:12}}>
+            <div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,fontWeight:800,marginBottom:4}}>
+              <span>{p.client}</span><span className="num">{short(p.value)} · {Math.round(pc)}%</span></div>
+            <div className="bar"><i style={{width:pc+"%",background:"#F93C10"}}/></div>
+          </div>)})}
+        {M.byClient.length>1&&<div style={{fontSize:12,fontWeight:700,color:"var(--ink2)",marginTop:13,lineHeight:1.55,padding:"11px 12px",background:"var(--panel2)",borderRadius:12,border:"1px solid var(--hair)"}}>
+          ⚠️ Top 2 clients = {Math.round((M.byClient[0].value+M.byClient[1].value)/M.contracted*100)}% of revenue. Healthy studios keep any single client under 30%.
+        </div>}
+      </div>
+      <div className="card">
+        <div className="h2">Spend breakdown</div><div className="sub">Where the money actually goes</div>
+        {Object.entries(M.byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>(
+          <div key={k} style={{marginBottom:12}}>
+            <div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,fontWeight:800,marginBottom:4}}>
+              <span>{k}</span><span className="num">{inr(v)} · {Math.round(v/M.spent*100)}%</span></div>
+            <div className="bar"><i style={{width:(v/M.spent*100)+"%",background:CATC[k]||"#8B8577"}}/></div>
+          </div>))}
+        <div style={{fontSize:12,fontWeight:700,color:"var(--ink2)",marginTop:13,lineHeight:1.55,padding:"11px 12px",background:"var(--panel2)",borderRadius:12,border:"1px solid var(--hair)"}}>
+          💡 Tools + Infra = {short((M.byCat["Tools & Software"]||0)+(M.byCat["Infrastructure"]||0))}/month fixed. That's your baseline burn before any project cost.
+        </div>
+      </div>
+    </div>
+  </>);
+}
+
+/* ─────────── PROJECTS ─────────── */
+function Projects({projects,setModal,T}){
+  const [f,setF]=useState("All");
+  const list=f==="All"?projects:projects.filter(p=>p.status===f);
+  return(<>
+    <div style={{display:"flex",gap:10,marginBottom:15,flexWrap:"wrap",alignItems:"center"}}>
+      <Seg val={f} set={setF} opts={["All","Ongoing","Upcoming","Completed"].map(s=>({v:s,l:s}))}/>
+      <div style={{flex:1}}/>
+      <button className="btn p" onClick={()=>setModal("project")}>+ New project</button>
+    </div>
+    <div className="g g3">
+      {list.map(p=>(
+        <div className="card kpi" key={p.id}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:12}}>
+            <div><div style={{fontSize:15.5,fontWeight:800,letterSpacing:"-.03em"}}>{p.client}</div>
+              <div style={{fontSize:12,fontWeight:700,color:"var(--ink3)",marginTop:1}}>{p.name}</div></div>
+            <span className={"chip "+(p.status==="Ongoing"?"c-on":p.status==="Upcoming"?"c-up":"c-dn")}>{p.status}</span>
+          </div>
+          <div style={{fontSize:26,fontWeight:800,letterSpacing:"-.05em"}}>{short(p.value)}</div>
+          <div style={{fontSize:11.5,fontWeight:700,color:"var(--ink3)",marginBottom:10}}>{short(p.received)} received · {short(p.value-p.received)} pending</div>
+          <div className="bar"><i style={{width:(p.received/p.value*100)+"%",background:"#0F9E4F"}}/></div>
+          <div style={{marginTop:13,paddingTop:12,borderTop:"1px solid var(--hair)"}}>
+            <div style={{fontSize:11.5,fontWeight:800,color:"var(--ink3)",marginBottom:7}}>Revenue split</div>
+            <div style={{display:"flex",gap:5,flexWrap:"wrap"}}>
+              {Object.entries(p.split||{}).map(([k,v])=><span className="pill" key={k}>{T(k).em} {T(k).name} <b style={{color:"var(--arvi)"}}>{v}%</b></span>)}
+            </div>
+          </div>
+          <div style={{display:"flex",justifyContent:"space-between",fontSize:11,fontWeight:700,color:"var(--ink3)",marginTop:12}}>
+            <span>{fdate(p.start)} → {fdate(p.due)}</span>
+            <span style={{color:p.health>75?"#0F9E4F":p.health>60?"#A87A00":"#D93025",fontWeight:800}}>{p.health}% health</span>
+          </div>
+        </div>))}
+    </div>
+  </>);
+}
+
+/* ─────────── REVENUE SPLIT ─────────── */
+function Split({projects,M,me,TEAM}){
+  const per=TEAM.map(t=>({...t,
+    earned:projects.reduce((s,p)=>s+p.received*((p.split||{})[t.id]||0)/100,0),
+    due:projects.reduce((s,p)=>s+(p.value-p.received)*((p.split||{})[t.id]||0)/100,0)}));
+  const pot=per.reduce((s,p)=>s+p.earned+p.due,0)||1;
+  return(<>
+    <div className="g g3" style={{marginBottom:15}}>
+      {per.map(p=>(
+        <div className="card kpi" key={p.id} style={p.id===me?{borderColor:"var(--arvi)"}:{}}>
+          <div style={{display:"flex",alignItems:"center",gap:11,marginBottom:14}}>
+            <div className="av" style={{background:p.bg,width:40,height:40,fontSize:19}}>{p.em}</div>
+            <div><b style={{fontSize:14.5}}>{p.name}</b><div style={{fontSize:11.5,fontWeight:700,color:"var(--ink3)"}}>{p.role}</div></div>
+          </div>
+          <div className="lb">Earned so far</div>
+          <div className="vl" style={{color:"#0F9E4F"}}><Money v={p.earned} s/></div>
+          <div className="stat"><span>Pending on contracts</span><b style={{color:"#A87A00"}}>{short(p.due)}</b></div>
+          <div className="stat"><span>Lifetime potential</span><b>{short(p.earned+p.due)}</b></div>
+          <div className="stat"><span>Share of pool</span><b style={{color:"var(--arvi)"}}>{Math.round((p.earned+p.due)/pot*100)}%</b></div>
+        </div>))}
+    </div>
+    <div className="card">
+      <div className="h2">Project-by-project breakdown</div>
+      <div className="sub">Splits are set per project, not fixed</div>
+      <div style={{overflowX:"auto"}}>
+        <table className="tbl">
+          <thead><tr><th>Project</th><th>Value</th><th>Received</th>{TEAM.map(t=><th key={t.id}>{t.em} {t.name}</th>)}</tr></thead>
+          <tbody>
+            {projects.map(p=>(
+              <tr key={p.id}>
+                <td><b>{p.client}</b><div style={{fontSize:11,fontWeight:700,color:"var(--ink3)"}}>{p.name}</div></td>
+                <td className="num">{short(p.value)}</td>
+                <td className="num" style={{color:p.received?"#0F9E4F":"var(--ink3)"}}>{short(p.received)}</td>
+                {TEAM.map(t=>(<td key={t.id} className="num">{short(p.received*((p.split||{})[t.id]||0)/100)}
+                  <div style={{fontSize:10.5,fontWeight:700,color:"var(--ink3)"}}>{(p.split||{})[t.id]||0}%</div></td>))}
+              </tr>))}
+            <tr style={{background:"var(--panel2)"}}>
+              <td><b>TOTAL</b></td><td className="num">{short(M.contracted)}</td>
+              <td className="num" style={{color:"#0F9E4F"}}>{short(M.received)}</td>
+              {per.map(p=><td key={p.id} className="num" style={{color:"var(--arvi)"}}>{short(p.earned)}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </>);
+}
+
+/* ─────────── EXPENSES ─────────── */
+function Expenses({expenses,M,setModal,T,TEAM}){
+  const [f,setF]=useState("All");
+  const list=f==="All"?expenses:expenses.filter(e=>e.cat===f);
+  const head=expenses.filter(e=>e.split==="equal").reduce((s,e)=>s+ +e.amt,0)/(TEAM.length||1);
+  return(<>
+    <div className="g g4" style={{marginBottom:15}}>
+      <Kpi ic="🧾" c="#6C5CE7" lb="Total spent" v={<Money v={M.spent} s/>} sb={expenses.length+" entries"}/>
+      <Kpi ic="👥" c="#F93C10" lb="Shared per head" v={<Money v={head}/>} sb="equal-split items"/>
+      <Kpi ic="🎉" c="#0F9E4F" lb="Team & culture" v={<Money v={M.byCat["Team & Culture"]||0}/>} sb="dinners, outings"/>
+      <Kpi ic="🛠️" c="#0E8FA0" lb="Tools & infra" v={<Money v={(M.byCat["Tools & Software"]||0)+(M.byCat["Infrastructure"]||0)}/>} sb="fixed monthly base"/>
+    </div>
+    <div style={{display:"flex",gap:10,marginBottom:15,flexWrap:"wrap",alignItems:"center"}}>
+      <Seg val={f} set={setF} opts={["All",...Object.keys(M.byCat)].map(c=>({v:c,l:c}))}/>
+      <div style={{flex:1}}/>
+      <button className="btn p" onClick={()=>setModal("expense")}>+ Log expense</button>
+    </div>
+    <div className="card">
+      <div style={{overflowX:"auto"}}>
+        <table className="tbl">
+          <thead><tr><th>Expense</th><th>Category</th><th>Paid by</th><th>Split</th><th style={{textAlign:"right"}}>Amount</th></tr></thead>
+          <tbody>
+            {list.map(e=>(
+              <tr key={e.id}>
+                <td><div style={{display:"flex",alignItems:"center",gap:10}}><span style={{fontSize:18}}>{e.em}</span>
+                  <div><b>{e.title}</b><div style={{fontSize:11,fontWeight:700,color:"var(--ink3)"}}>{fdate(e.date)}</div></div></div></td>
+                <td><span className="chip" style={{background:(CATC[e.cat]||"#8B8577")+"1E",color:CATC[e.cat]||"#8B8577"}}>{e.cat}</span></td>
+                <td><div style={{display:"flex",alignItems:"center",gap:7}}><div className="av" style={{background:T(e.by).bg,width:23,height:23,fontSize:11}}>{T(e.by).em}</div>{T(e.by).name}</div></td>
+                <td style={{fontSize:12,fontWeight:700,color:"var(--ink3)"}}>{e.split==="equal"?"Equal · "+inr(e.amt/(TEAM.length||1))+" each":e.split==="project"?"Project "+(e.proj||""):"Company"}</td>
+                <td className="num" style={{textAlign:"right",fontSize:13.5}}>{inr(e.amt)}</td>
+              </tr>))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </>);
+}
+
+/* ─────────── TASK BOARD ─────────── */
+function Board({tasks,moveTask,finishTask,setModal,me,giveReward,T,TEAM}){
+  const [who,setWho]=useState("all");
+  const vis=who==="all"?tasks:tasks.filter(t=>t.who===who);
+  const cols=[{k:"todo",l:"To do",c:"#8B8577"},{k:"doing",l:"In progress",c:"#0E8FA0"},{k:"done",l:"Done",c:"#0F9E4F"}];
+  return(<>
+    <div style={{display:"flex",gap:10,marginBottom:15,flexWrap:"wrap",alignItems:"center"}}>
+      <Seg val={who} set={setWho} opts={[{v:"all",l:"Everyone"},...TEAM.map(t=>({v:t.id,l:t.em+" "+t.name}))]}/>
+      <div style={{flex:1}}/>
+      <button className="btn p" onClick={()=>setModal("task")}>+ Assign task</button>
+    </div>
+    <div className="g g3">
+      {cols.map(c=>{const items=vis.filter(t=>t.status===c.k);return(
+        <div className="col" key={c.k}>
+          <div className="colh"><i style={{background:c.c}}/>{c.l}<span>{items.length}</span></div>
+          {items.length?items.map(t=>(
+            <div className={"tk"+(t.status==="done"?" dn":"")} key={t.id}>
+              <div className="tt">{t.title}</div>
+              <div className="tm" style={{marginBottom:10}}>
+                <span className={"chip "+(t.pri==="high"?"c-r":t.pri==="med"?"c-w":"c-dn")}>{t.pri}</span>
+                <span>{fdate(t.due)}</span>{t.proj&&<span className="chip c-a">{t.proj}</span>}
+              </div>
+              <div style={{display:"flex",alignItems:"center",gap:7}}>
+                <div className="av" style={{background:T(t.who).bg,width:23,height:23,fontSize:11}}>{T(t.who).em}</div>
+                <span style={{fontSize:12,fontWeight:800,color:"var(--ink2)"}}>{T(t.who).name}</span>
+                <div style={{flex:1}}/>
+                {t.status==="todo"&&<button className="btn s" onClick={()=>moveTask(t,"doing")}>Start</button>}
+                {t.status==="doing"&&<button className="btn s p" onClick={()=>finishTask(t)}>Finish</button>}
+                {t.status==="done"&&t.who!==me&&<button className="btn s" onClick={()=>giveReward(t.who,"star",'Great job on "'+t.title+'"')}>⭐ Star</button>}
+                {t.status==="done"&&t.who===me&&<span style={{fontSize:11.5,fontWeight:800,color:"#0F9E4F"}}>✓ {fdate(t.done)}</span>}
+              </div>
+            </div>)):<div className="emp" style={{padding:"22px 8px",fontSize:12}}><div style={{fontSize:24}}>—</div>Nothing here</div>}
+        </div>)})}
+    </div>
+  </>);
+}
+
+/* ─────────── RECOGNITION ─────────── */
+function Wall({rewards,M,me,giveReward,T,TEAM}){
+  const others=TEAM.filter(t=>t.id!==me);
+  const [sel,setSel]=useState(others.length?others[0].id:null);
+  const [msg,setMsg]=useState("");
+  const rank=TEAM.map(t=>({...t,pt:M.points[t.id],st:rewards.filter(r=>r.to===t.id&&r.kind==="star").length,ch:rewards.filter(r=>r.to===t.id&&r.kind==="choc").length})).sort((a,b)=>b.pt-a.pt);
+  const send=k=>{giveReward(sel,k,msg);setMsg("")};
+  return(<>
+    <div className="g g3" style={{marginBottom:15}}>
+      {rank.map((t,i)=>(
+        <div className="card" key={t.id} style={{textAlign:"center",padding:20,...(i===0?{borderColor:"var(--arvi)"}:{})}}>
+          {i===0&&<div style={{fontSize:11.5,fontWeight:800,color:"var(--arvi)",marginBottom:8}}>🏆 LEADING THIS MONTH</div>}
+          <div className="av" style={{background:t.bg,width:60,height:60,fontSize:28,margin:"0 auto 11px"}}>{t.em}</div>
+          <b style={{fontSize:15.5}}>{t.name}</b>
+          <div style={{fontSize:11.5,fontWeight:700,color:"var(--ink3)",marginBottom:11}}>{t.role}</div>
+          <div style={{fontSize:34,fontWeight:800,letterSpacing:"-.05em",color:"var(--arvi)"}}><Plain v={t.pt}/></div>
+          <div style={{fontSize:11.5,fontWeight:700,color:"var(--ink3)",marginBottom:11}}>Arvi points</div>
+          <div style={{display:"flex",gap:7,justifyContent:"center"}}><span className="pill">⭐ {t.st} · +{t.st*10}</span><span className="pill">🍫 {t.ch} · +{t.ch*5}</span></div>
+        </div>))}
+    </div>
+    <div className="g g23">
+      <div className="card">
+        <div className="h2">The wall</div><div className="sub">Every star and chocolate, with the reason</div>
+        {rewards.map(r=>(
+          <div className="ins" key={r.id} style={{alignItems:"center"}}>
+            <div className="b" style={{background:"rgba(249,60,16,.12)",fontSize:15}}>{r.kind==="star"?"⭐":"🍫"}</div>
+            <div style={{flex:1}}><small style={{color:"var(--ink3)"}}>{T(r.from).name} → {T(r.to).name} · {fdate(r.date)}</small><p>{r.msg}</p></div>
+            <span className="chip c-a">+{pts(r.kind)}</span>
+          </div>))}
+      </div>
+      <div className="card" style={{alignSelf:"flex-start"}}>
+        <div className="h2">Send appreciation</div><div className="sub">⭐ = +10 points · 🍫 = +5 points</div>
+        <div className="fld"><label>Who deserves it?</label>
+          <div style={{display:"flex",gap:8}}>
+            {others.map(t=>(
+              <div key={t.id} onClick={()=>setSel(t.id)} style={{flex:1,textAlign:"center",padding:"12px 6px",borderRadius:14,cursor:"pointer",transition:".16s",
+                border:"1px solid "+(sel===t.id?"var(--arvi)":"var(--hair)"),background:sel===t.id?"rgba(249,60,16,.08)":"var(--panel2)"}}>
+                <div className="av" style={{background:t.bg,margin:"0 auto 7px",width:36,height:36,fontSize:17}}>{t.em}</div>
+                <div style={{fontSize:12.5,fontWeight:800}}>{t.name}</div>
+              </div>))}
+          </div>
+        </div>
+        <div className="fld"><label>Why? (they'll see this)</label>
+          <textarea rows="3" value={msg} onChange={e=>setMsg(e.target.value)} placeholder="Shipped the dashboard two days early..."/></div>
+        <div style={{display:"flex",gap:8}}>
+          <button className="btn p" style={{flex:1,justifyContent:"center"}} onClick={()=>send("star")}>⭐ Star · +10</button>
+          <button className="btn v" style={{flex:1,justifyContent:"center"}} onClick={()=>send("choc")}>🍫 Choc · +5</button>
+        </div>
+      </div>
+    </div>
+  </>);
+}
+
+/* ─────────── MOMENTS ─────────── */
+function Moments({moments}){
+  return(<>
+    <div className="card" style={{marginBottom:15,textAlign:"center",padding:"24px 20px"}}>
+      <div style={{fontSize:32,marginBottom:8}}>📸</div>
+      <div style={{fontSize:17.5,fontWeight:800,letterSpacing:"-.035em"}}>The stuff worth remembering</div>
+      <div style={{fontSize:12.5,fontWeight:650,color:"var(--ink3)",maxWidth:520,margin:"5px auto 0",lineHeight:1.55}}>
+        Projects come and go. These are the moments that make Arvi feel like Arvi.
+      </div>
+    </div>
+    <div className="card">
+      <Carousel items={moments} render={m=>(
+        <div className="mo">
+          <div className="im" style={{background:m.bg}}>{m.em}</div>
+          <div style={{padding:"12px 14px"}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
+              <span style={{fontSize:11,fontWeight:800,color:"var(--ink3)"}}>{m.date}</span><span style={{fontSize:15}}>{m.vibe}</span></div>
+            <div style={{fontSize:13.5,fontWeight:800,letterSpacing:"-.025em",marginBottom:4}}>{m.title}</div>
+            <div style={{fontSize:12,fontWeight:650,color:"var(--ink3)",lineHeight:1.5}}>{m.note}</div>
+          </div>
+        </div>)}/>
+    </div>
+  </>);
+}
+
+/* ─────────── TEAM ─────────── */
+function Team({M,tasks,projects,giveReward,me,TEAM}){
+  return(
+  <div className="g g3">
+    {TEAM.map(t=>{
+      const mine=tasks.filter(x=>x.who===t.id),done=mine.filter(x=>x.status==="done").length;
+      const rate=mine.length?Math.round(done/mine.length*100):0;
+      const earned=projects.reduce((s,p)=>s+p.received*((p.split||{})[t.id]||0)/100,0);
+      const act=projects.filter(p=>(p.split||{})[t.id]>0&&p.status!=="Completed").length;
+      const tr=rate>=60?{t:"↗ Rising",c:"#0F9E4F"}:rate>=35?{t:"→ Steady",c:"#0E8FA0"}:{t:"↘ Needs support",c:"#A87A00"};
+      return(
+      <div className="card" key={t.id} style={{padding:20}}>
+        <div style={{display:"flex",alignItems:"center",gap:13,marginBottom:15}}>
+          <div className="av" style={{background:t.bg,width:54,height:54,fontSize:25}}>{t.em}</div>
+          <div><b style={{fontSize:16.5}}>{t.name}</b>
+            <div style={{fontSize:12,fontWeight:700,color:"var(--ink3)"}}>{t.role}</div>
+            <div style={{fontSize:11.5,fontWeight:800,color:tr.c,marginTop:4}}>{tr.t}</div></div>
+        </div>
+        <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:15}}>
+          {(Array.isArray(t.skills)?t.skills:[]).map(s=><span className="pill" key={s} style={{fontSize:11}}>{s}</span>)}</div>
+        <div style={{fontSize:11.5,fontWeight:800,color:"var(--ink3)",marginBottom:6}}>Task completion</div>
+        <div className="bar"><i style={{width:rate+"%",background:"#F93C10"}}/></div>
+        <div style={{fontSize:11.5,fontWeight:700,color:"var(--ink3)",marginTop:5,marginBottom:12}}>{done} of {mine.length} tasks done · {rate}%</div>
+        <div className="stat"><span>🏅 Arvi points</span><b style={{color:"var(--arvi)"}}>{M.points[t.id]}</b></div>
+        <div className="stat"><span>💰 Earned to date</span><b style={{color:"#0F9E4F"}}>{short(earned)}</b></div>
+        <div className="stat"><span>📁 Active projects</span><b>{act}</b></div>
+        <div className="stat"><span>📅 With Arvi since</span><b>{t.joined}</b></div>
+        <div className="stat"><span>🔗 Portfolio</span><b style={{color:"var(--arvi)",fontSize:11.5}}>{t.port}</b></div>
+        {t.id!==me&&(
+          <div style={{display:"flex",gap:8,marginTop:14}}>
+            <button className="btn p" style={{flex:1,justifyContent:"center"}} onClick={()=>giveReward(t.id,"star","Keep crushing it!")}>⭐ +10</button>
+            <button className="btn v" style={{flex:1,justifyContent:"center"}} onClick={()=>giveReward(t.id,"choc","A little treat 🍫")}>🍫 +5</button>
+          </div>)}
+      </div>)})}
+  </div>);
+}
+
+/* ═══════════ ADMIN SETTINGS ═══════════ */
+function Admin({SET,saveSettings,isAdmin,TEAM,T,me,err,ping,testConnection}){
+  const [grp,setGrp]=useState(SETTINGS[0].g);
+  const [edit,setEdit]=useState(false);
+  const [draft,setDraft]=useState({});
+  const [shown,setShown]=useState({});
+
+  useEffect(()=>{setDraft({});setEdit(false)},[grp]);
+
+  const val=k=>draft[k]!==undefined?draft[k]:(SET[k]||"");
+  const set=(k,v)=>setDraft(d=>({...d,[k]:v}));
+  const active=SETTINGS.find(s=>s.g===grp);
+
+  const allFields=SETTINGS.flatMap(s=>s.fields);
+  const filled=allFields.filter(f=>String(SET[f.k]||"").trim()).length;
+  const pctDone=Math.round(filled/allFields.length*100);
+
+  const errFor=f=>{
+    const v=String(val(f.k)||"").trim();
+    if(!v||!f.v||!VALID[f.v])return null;
+    return VALID[f.v].re.test(v.toUpperCase())?null:VALID[f.v].msg;
+  };
+  const anyErr=active.fields.some(f=>errFor(f));
+  const dirty=Object.keys(draft).length>0;
+
+  const commit=()=>{
+    if(anyErr)return;
+    const clean={};Object.entries(draft).forEach(([k,v])=>clean[k]=String(v).trim());
+    saveSettings(clean);setDraft({});setEdit(false);
+  };
+
+  if(!isAdmin) return(
+    <div className="card" style={{textAlign:"center",padding:"46px 24px"}}>
+      <div style={{fontSize:40,marginBottom:12}}>🔒</div>
+      <div style={{fontSize:17,fontWeight:800,letterSpacing:"-.03em"}}>Admin access required</div>
+      <div style={{fontSize:12.5,fontWeight:650,color:"var(--ink3)",marginTop:6,maxWidth:400,margin:"6px auto 0",lineHeight:1.6}}>
+        Company records, tax IDs and banking details are restricted to admins.
+        Ask {TEAM.filter(t=>String(t.admin).toLowerCase()==="yes").map(t=>t.name).join(" or ")||"an admin"} to grant you access
+        by setting <b>admin = yes</b> on your row in the Team sheet.
+      </div>
+    </div>);
+
+  return(<>
+    {/* Company header card */}
+    <div className="card" style={{marginBottom:15,display:"flex",gap:18,alignItems:"center",flexWrap:"wrap"}}>
+      <div className="logoprev" style={{width:150,height:84,flexShrink:0}}>
+        {SET.logoUrl
+          ? <img src={SET.logoUrl} alt="logo"/>
+          : <span className="wordmark" style={{fontSize:26}}>AR<span className="v">V</span>I<span className="d">.</span></span>}
+      </div>
+      <div style={{flex:1,minWidth:210}}>
+        <div style={{fontSize:20,fontWeight:800,letterSpacing:"-.035em"}}>{SET.brandName||CONFIG.COMPANY}</div>
+        <div style={{fontSize:12.5,fontWeight:700,color:"var(--ink3)",marginTop:2}}>
+          {SET.tagline||"Design × Engineering studio"}{SET.city?" · "+SET.city:""}
+        </div>
+        <div style={{display:"flex",gap:6,flexWrap:"wrap",marginTop:10}}>
+          {SET.domain&&<span className="pill">🌐 {SET.domain}</span>}
+          {SET.email&&<span className="pill">✉️ {SET.email}</span>}
+          {SET.gstin&&<span className="pill">⚖️ GST registered</span>}
+        </div>
+      </div>
+      <div style={{width:180}}>
+        <div style={{display:"flex",justifyContent:"space-between",fontSize:11.5,fontWeight:800,marginBottom:5}}>
+          <span style={{color:"var(--ink3)"}}>RECORDS COMPLETE</span><span>{pctDone}%</span>
+        </div>
+        <div className="meter"><i style={{width:pctDone+"%"}}/></div>
+        <div style={{fontSize:11,fontWeight:700,color:"var(--ink3)",marginTop:5}}>{filled} of {allFields.length} fields filled</div>
+      </div>
+    </div>
+
+    <div style={{display:"flex",gap:10,marginBottom:15,flexWrap:"wrap",alignItems:"center"}}>
+      <Seg val={grp} set={setGrp} opts={SETTINGS.map(s=>({v:s.g,l:s.em+" "+s.g}))}/>
+    </div>
+
+    <div className="card" style={{marginBottom:15}}>
+      <div style={{display:"flex",alignItems:"flex-start",gap:12,flexWrap:"wrap"}}>
+        <div style={{flex:1,minWidth:200}}>
+          <div className="h2">{active.em} {active.g}</div>
+          <div className="sub" style={{marginBottom:8}}>{active.d}</div>
+        </div>
+        <div style={{display:"flex",gap:8}}>
+          {!edit&&<button className="btn" onClick={()=>setEdit(true)}>✏️ Edit</button>}
+          {edit&&<button className="btn" onClick={()=>{setDraft({});setEdit(false)}}>Cancel</button>}
+          {edit&&<button className="btn p" disabled={!dirty||anyErr} onClick={commit}>
+            {anyErr?"Fix errors first":dirty?"Save changes":"No changes"}</button>}
+        </div>
+      </div>
+
+      <div style={{marginTop:6}}>
+        {active.fields.map(f=>{
+          const e=errFor(f);
+          const v=val(f.k);
+          const hidden=f.sec&&!shown[f.k];
+          return(
+          <div className="setrow" key={f.k}>
+            <div className="lbl">
+              <b>{f.l}{f.sec&&<span style={{color:"var(--ink3)",fontWeight:700}}> 🔒</span>}</b>
+              {f.h&&<span>{f.h}</span>}
+            </div>
+            <div className="val">
+              <div className={"fld"+(e?" bad":"")} style={{marginBottom:0}}>
+                {!edit ? (
+                  <div className="reveal">
+                    <div style={{flex:1,fontSize:13.5,fontWeight:700,padding:"8px 0",color:v?"var(--ink)":"var(--ink3)",wordBreak:"break-all"}}>
+                      {v ? (hidden?mask(String(v)):v) : <span style={{fontWeight:650}}>— not set —</span>}
+                    </div>
+                    {f.sec&&v&&<button className="ib" title={hidden?"Reveal":"Hide"} onClick={()=>setShown(s=>({...s,[f.k]:!s[f.k]}))}>{hidden?"👁":"🙈"}</button>}
+                  </div>
+                ) : f.type==="select" ? (
+                  <select value={v} onChange={ev=>set(f.k,ev.target.value)}>
+                    <option value="">— select —</option>
+                    {f.opts.map(o=><option key={o} value={o}>{o}</option>)}
+                  </select>
+                ) : f.type==="area" ? (
+                  <textarea rows="2" value={v} onChange={ev=>set(f.k,ev.target.value)} placeholder={f.ph||""}/>
+                ) : (
+                  <input type={f.type==="email"?"email":"text"} value={v} placeholder={f.ph||""}
+                    onChange={ev=>set(f.k,f.v?ev.target.value.toUpperCase():ev.target.value)}/>
+                )}
+                {e&&<div className="hint err">{e}</div>}
+                {!e&&edit&&f.v&&String(v).trim()&&<div className="hint ok">✓ Valid format</div>}
+                {f.type==="logo"&&String(v).trim()&&(
+                  <div className="logoprev" style={{marginTop:9,height:88}}><img src={v} alt="logo preview"/></div>)}
+              </div>
+            </div>
+          </div>)})}
+      </div>
+    </div>
+
+    {/* Brand palette + access + connection */}
+    <div className="g g3">
+      <div className="card">
+        <div className="h2">Brand palette</div>
+        <div className="sub">Sampled from the ARVI. wordmark</div>
+        <div className="swatch">
+          {[["Cream",BRAND.cream,"Surface"],["Ink",BRAND.ink,"Text"],["Vermillion",BRAND.arvi,"Accent"]].map(([n,c,u])=>(
+            <div className="sw" key={n}>
+              <div className="c" style={{background:c}}/>
+              <div className="m"><b>{n}</b><span>{c}</span>
+                <span style={{display:"block",color:"var(--ink3)"}}>{u}</span></div>
+            </div>))}
+        </div>
+        <div style={{marginTop:14,padding:"11px 12px",background:"var(--panel2)",border:"1px solid var(--hair)",borderRadius:12,fontSize:12,fontWeight:700,lineHeight:1.55,color:"var(--ink2)"}}>
+          These three values drive the whole interface. Change <code>BRAND</code> and the CSS variables at the top of this file to reskin everything.
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="h2">Access control</div>
+        <div className="sub">Who can view and edit company records</div>
+        {TEAM.map(t=>{
+          const a=String(t.admin||"").toLowerCase()==="yes";
+          return(
+          <div className="row" key={t.id} style={{padding:"9px 0"}}>
+            <div className="av" style={{background:t.bg,width:32,height:32,fontSize:15}}>{t.em}</div>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:12.5,fontWeight:800}}>{t.name}{t.id===me?" (you)":""}</div>
+              <div style={{fontSize:11,fontWeight:700,color:"var(--ink3)"}}>{t.role}</div>
+            </div>
+            <span className={"chip "+(a?"c-a":"c-dn")}>{a?"Admin":"Member"}</span>
+          </div>)})}
+        <div style={{marginTop:12,padding:"11px 12px",background:"var(--panel2)",border:"1px solid var(--hair)",borderRadius:12,fontSize:11.5,fontWeight:700,lineHeight:1.55,color:"var(--ink2)"}}>
+          Set <b>admin = yes</b> in the Team sheet to grant access. A 4-digit PIN is screen privacy, not real security — keep bank and tax details limited to people you'd hand the Sheet to.
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="h2">Data & connection</div>
+        <div className="sub">Where these records are stored</div>
+        <div className="stat" style={{borderTop:"none"}}><span>Mode</span>
+          <b style={{color:API.live()?"#0F9E4F":"#A87A00"}}>{API.live()?"Google Sheets":"Demo (in-memory)"}</b></div>
+        <div className="stat"><span>Settings storage</span><b>Settings tab</b></div>
+        <div className="stat"><span>Fields defined</span><b>{allFields.length}</b></div>
+        <div className="stat"><span>Groups</span><b>{SETTINGS.length}</b></div>
+        {ping&&ping.ok&&<div className="stat"><span>Last ping</span><b>{ping.ms}ms</b></div>}
+        {err&&<div className="stat"><span style={{color:"var(--red)"}}>Load error</span><b style={{color:"var(--red)",fontSize:11}}>{String(err).slice(0,28)}…</b></div>}
+        <button className="btn" style={{width:"100%",justifyContent:"center",marginTop:12}} onClick={testConnection}>Test connection</button>
+        {!API.live()&&<div style={{marginTop:10,padding:"11px 12px",background:"var(--panel2)",border:"1px solid var(--hair)",borderRadius:12,fontSize:11.5,fontWeight:700,lineHeight:1.55,color:"var(--ink2)"}}>
+          Changes here won't persist until you host the app and set <b>CONFIG.SHEET_API</b>. See the setup guide.
+        </div>}
+      </div>
+    </div>
+
+    <div className="card" style={{marginTop:15}}>
+      <div className="h2">Coming next</div>
+      <div className="sub">Fields already scaffolded — add them to the SETTINGS array when you need them</div>
+      <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+        {["GST returns log","TDS certificates","Client contracts","Vendor registry","Insurance policies","Trademark / IP","Employee PF & ESI","Asset register","Statutory due dates"].map(x=>(
+          <span className="pill" key={x} style={{opacity:.72}}>{x}</span>))}
+      </div>
+    </div>
+  </>);
+}
+
+/* ─────────── MODALS ─────────── */
+function Sheet({title,sub,close,children}){
+  const ref=useRef();
+  useEffect(()=>{gsap.fromTo(ref.current,{opacity:0,y:16,scale:.97},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.4)"})},[]);
+  return(
+  <div className="modal" onClick={close}>
+    <div className="mbox" ref={ref} onClick={e=>e.stopPropagation()}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:17}}>
+        <div><div style={{fontSize:18,fontWeight:800,letterSpacing:"-.035em"}}>{title}</div>
+          <div style={{fontSize:12.5,fontWeight:650,color:"var(--ink3)",marginTop:2}}>{sub}</div></div>
+        <button className="ib" onClick={close}>✕</button>
+      </div>
+      {children}
+    </div>
+  </div>);
+}
+function ProjModal({close,add,TEAM}){
+  const init={};TEAM.forEach((t,i)=>init[t.id]=i===0?20:i===1?50:30);
+  const [f,setF]=useState({client:"",name:"",value:"",status:"Upcoming",split:init});
+  const tot=Object.values(f.split).reduce((a,b)=>a+ +b,0);
+  const ok=f.client&&f.name&&+f.value>0&&tot===100;
+  return(
+  <Sheet title="New project" sub="Client, value and how the money splits" close={close}>
+    <div className="fld"><label>Client name</label><input value={f.client} onChange={e=>setF({...f,client:e.target.value})} placeholder="Anand Textiles"/></div>
+    <div className="fld"><label>Project title</label><input value={f.name} onChange={e=>setF({...f,name:e.target.value})} placeholder="E-commerce storefront"/></div>
+    <div style={{display:"flex",gap:11}}>
+      <div className="fld" style={{flex:1}}><label>Value (₹)</label><input type="number" value={f.value} onChange={e=>setF({...f,value:e.target.value})} placeholder="150000"/></div>
+      <div className="fld" style={{flex:1}}><label>Status</label><select value={f.status} onChange={e=>setF({...f,status:e.target.value})}><option>Upcoming</option><option>Ongoing</option><option>Completed</option></select></div>
+    </div>
+    <div className="fld"><label>Revenue split — must total 100% <span style={{color:tot===100?"#0F9E4F":"var(--red)",float:"right"}}>{tot}%</span></label>
+      <div style={{display:"flex",gap:9}}>
+        {TEAM.map(t=>(
+          <div key={t.id} style={{flex:1}}>
+            <div style={{fontSize:11.5,fontWeight:800,color:"var(--ink2)",marginBottom:4}}>{t.em} {t.name}</div>
+            <input type="number" value={f.split[t.id]} onChange={e=>setF({...f,split:{...f.split,[t.id]:+e.target.value}})}/>
+          </div>))}
+      </div>
+    </div>
+    <button className="btn p" disabled={!ok} style={{width:"100%",justifyContent:"center",marginTop:4}}
+      onClick={()=>{add({id:"P"+String(Date.now()).slice(-4),client:f.client,name:f.name,value:+f.value,received:0,status:f.status,start:TODAY,due:"2026-10-01",split:f.split,health:70});close()}}>Create project</button>
+  </Sheet>);
+}
+function ExpModal({close,add,TEAM}){
+  const [f,setF]=useState({title:"",amt:"",cat:"Team & Culture",by:TEAM[0].id,split:"equal",em:"🧾"});
+  const EMS=["🍽️","🤖","🎨","📣","🏔️","☁️","🌐","📚","🧾","💻","🚗","🎁"];
+  return(
+  <Sheet title="Log expense" sub="Everything Arvi spends, in one place" close={close}>
+    <div className="fld"><label>What was it for?</label><input value={f.title} onChange={e=>setF({...f,title:e.target.value})} placeholder="Team dinner at Kovai Grill"/></div>
+    <div style={{display:"flex",gap:11}}>
+      <div className="fld" style={{flex:1}}><label>Amount (₹)</label><input type="number" value={f.amt} onChange={e=>setF({...f,amt:e.target.value})} placeholder="3200"/></div>
+      <div className="fld" style={{flex:1}}><label>Category</label><select value={f.cat} onChange={e=>setF({...f,cat:e.target.value})}>{Object.keys(CATC).map(c=><option key={c}>{c}</option>)}</select></div>
+    </div>
+    <div style={{display:"flex",gap:11}}>
+      <div className="fld" style={{flex:1}}><label>Paid by</label><select value={f.by} onChange={e=>setF({...f,by:e.target.value})}>{TEAM.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></div>
+      <div className="fld" style={{flex:1}}><label>Split how?</label><select value={f.split} onChange={e=>setF({...f,split:e.target.value})}>
+        <option value="equal">Equal — everyone</option><option value="company">Company pays</option><option value="project">Bill to project</option></select></div>
+    </div>
+    <div className="fld"><label>Icon</label>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+        {EMS.map(e=><div key={e} onClick={()=>setF({...f,em:e})} style={{width:36,height:36,display:"grid",placeItems:"center",fontSize:18,borderRadius:10,cursor:"pointer",
+          border:"1px solid "+(f.em===e?"var(--arvi)":"var(--hair)"),background:f.em===e?"rgba(249,60,16,.1)":"var(--panel2)"}}>{e}</div>)}
+      </div>
+    </div>
+    {f.split==="equal"&&+f.amt>0&&<div style={{fontSize:12.5,fontWeight:700,color:"var(--ink2)",padding:"10px 12px",background:"var(--panel2)",borderRadius:11,marginBottom:13,border:"1px solid var(--hair)"}}>
+      Each person's share: <b style={{color:"var(--arvi)"}}>{inr(+f.amt/TEAM.length)}</b></div>}
+    <button className="btn p" disabled={!f.title||!(+f.amt>0)} style={{width:"100%",justifyContent:"center"}}
+      onClick={()=>{add({id:Date.now(),date:TODAY,title:f.title,amt:+f.amt,cat:f.cat,by:f.by,split:f.split,em:f.em});close()}}>Log expense</button>
+  </Sheet>);
+}
+function TaskModal({close,add,projects,TEAM}){
+  const [f,setF]=useState({title:"",who:TEAM[0].id,proj:"",pri:"med",due:"2026-08-05"});
+  return(
+  <Sheet title="Assign a task" sub="Clear owner, clear deadline" close={close}>
+    <div className="fld"><label>What needs doing?</label><input value={f.title} onChange={e=>setF({...f,title:e.target.value})} placeholder="Build the payments screen"/></div>
+    <div className="fld"><label>Assign to</label>
+      <div style={{display:"flex",gap:8}}>
+        {TEAM.map(t=>(
+          <div key={t.id} onClick={()=>setF({...f,who:t.id})} style={{flex:1,textAlign:"center",padding:"11px 5px",borderRadius:13,cursor:"pointer",transition:".16s",
+            border:"1px solid "+(f.who===t.id?"var(--arvi)":"var(--hair)"),background:f.who===t.id?"rgba(249,60,16,.08)":"var(--panel2)"}}>
+            <div className="av" style={{background:t.bg,margin:"0 auto 6px",width:34,height:34,fontSize:16}}>{t.em}</div>
+            <div style={{fontSize:12,fontWeight:800}}>{t.name}</div>
+          </div>))}
+      </div>
+    </div>
+    <div style={{display:"flex",gap:11}}>
+      <div className="fld" style={{flex:1}}><label>Project</label><select value={f.proj} onChange={e=>setF({...f,proj:e.target.value})}>
+        <option value="">Internal / none</option>{projects.map(p=><option key={p.id} value={p.id}>{p.client}</option>)}</select></div>
+      <div className="fld" style={{flex:1}}><label>Priority</label><select value={f.pri} onChange={e=>setF({...f,pri:e.target.value})}>
+        <option value="high">High</option><option value="med">Medium</option><option value="low">Low</option></select></div>
+    </div>
+    <div className="fld"><label>Due date</label><input type="date" value={f.due} onChange={e=>setF({...f,due:e.target.value})}/></div>
+    <button className="btn p" disabled={!f.title} style={{width:"100%",justifyContent:"center"}}
+      onClick={()=>{add({id:Date.now(),title:f.title,who:f.who,proj:f.proj||null,status:"todo",due:f.due,pri:f.pri});close()}}>Assign task</button>
+  </Sheet>);
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Root/>);
+</script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseArvi — Product Design Specification</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1A1A1A;
+            background: #FFFFFF;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        @page {
+            margin: 1.5in 1.25in;
+            size: A4;
+        }
+
+        .header {
+            text-align: left;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1.5px solid #E5E5E5;
+        }
+
+        .header-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #FF5722;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #1A1A1A;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1A1A1A;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #FF5722;
+            display: inline-block;
+        }
+
+        .subsection-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .content-block {
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "●";
+            color: #FF5722;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight {
+            background: #F5EBE0;
+            padding: 1.5rem;
+            border-left: 3px solid #FF5722;
+            margin: 1.5rem 0;
+        }
+
+        .highlight p {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight p:last-child {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 12px;
+        }
+
+        th {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            background: #F5EBE0;
+            color: #1A1A1A;
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 2px solid #FF5722;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            border: 1px solid #E5E5E5;
+            padding: 1.5rem;
+            background: #FAFAFA;
+        }
+
+        .card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #FF5722;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .card p {
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        .phase {
+            border-left: 4px solid #FF5722;
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .phase-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-details {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E5E5E5;
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+        }
+
+        .divider {
+            height: 1.5px;
+            background: #E5E5E5;
+            margin: 2rem 0;
+        }
+
+        strong {
+            font-weight: 600;
+            color: #1A1A1A;
+        }
+
+        .orange-accent {
+            color: #FF5722;
+        }
+
+        .callout {
+            font-style: italic;
+            color: #666;
+            margin: 1rem 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-label">ARVI INTERACTIVE — PRODUCT SPECIFICATION</div>
+        <h1 class="main-title">ExpenseArvi</h1>
+        <p class="subtitle">Expense Tracking + Team Recognition SaaS Platform</p>
+    </div>
+
+    <!-- Executive Summary -->
+    <section>
+        <div class="section-title">Executive Summary</div>
+        <div class="content-block">
+            <p>ExpenseArvi is a unified platform for tracking business expenses and recognizing team performance. Built first for Arvi Interactive, it scales to a multi-tenant SaaS offering for creative agencies, freelance studios, and project-based teams.</p>
+            <p><strong>Core problem solved:</strong> Agencies today juggle disconnected spreadsheets and payment apps to track project costs, team spending, and performance recognition. ExpenseArvi unifies these workflows into one modern, beautiful platform.</p>
+            <div class="highlight">
+                <p><strong>MVP Target:</strong> Ready for Arvi internal use in 6 weeks. Multi-tenant launch at week 12. Monetization via per-seat + usage-based pricing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Vision -->
+    <section>
+        <div class="section-title">Product Vision</div>
+        <div class="content-block">
+            <p class="callout">"The single source of truth for business expenses and team moments that matter."</p>
+            <p>ExpenseArvi brings clarity to two parallel workflows:</p>
+            <ul class="feature-list">
+                <li><strong>Expense Clarity:</strong> Track every rupee—project costs, vendor invoices, team meals, digital subscriptions—with real-time visibility and smart categorization.</li>
+                <li><strong>Team Recognition:</strong> Celebrate wins weekly. Star performers, recognize team moments (wins, challenges overcome, personal milestones), and build a culture where effort is visible.</li>
+                <li><strong>Project Intelligence:</strong> See profitability per project in real time. Know project status, team allocation, and ROI without leaving the app.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Core Modules -->
+    <section>
+        <div class="section-title">Core Modules</div>
+
+        <div class="subsection-title">1. Expense Ledger</div>
+        <div class="content-block">
+            <p>Central hub for recording and categorizing all business expenses.</p>
+            <ul class="feature-list">
+                <li><strong>Expense Categories:</strong> Business, Digital, Team Meals, Projects, Infrastructure, Tools</li>
+                <li><strong>Quick Log:</strong> Mobile-first interface to capture expenses on the fly (photo receipt, amount, category, project link)</li>
+                <li><strong>Smart Tags:</strong> Auto-suggest tags based on vendor + category (e.g., "AWS" → "Digital Infrastructure")</li>
+                <li><strong>Approval Workflow:</strong> Optional—expenses can auto-approve under threshold or route to finance owner</li>
+                <li><strong>Attachment Support:</strong> Link receipts, invoices, or supporting docs</li>
+            </ul>
+        </div>
+
+        <div class="subsection-title">2. Project Tracker</div>
+        <div class="content-block">
+            <p>Real-time project cost and status visibility.</p>
+            <ul class="feature-list">
+                <li><strong>Project Dashboard:</strong> Budget vs. actual, team hours, project status (planning, active, completed)</li>
+                <li><strong>Cost Allocation:</strong> Link expenses to projects; auto-roll up across team and vendors</li>
+                <li><strong>Profitability Snapshot:</strong> Revenue (linked to invoices) vs. costs = profit margin</li>
+                <li><strong>Timeline View:</strong> Gantt-style milestones + project phases</li>
+                <li><strong>Team Assignment:</strong> Who's assigned, hours logged, capacity</li>
+            </ul>
+        </div>
+
+        <div class="subsection-title">3. Team Recognition</div>
+        <div class="content-block">
+            <p>Weekly celebration and performance visibility.</p>
+            <ul class="feature-list">
+                <li><strong>Weekly Stars:</strong> Team lead rates performers on a 1–5 star scale; categories include Delivery, Collaboration, Learning, Community</li>
+                <li><strong>Encouragement Board:</strong> Log team moments (child-play, wins, challenges, learning moments) with photos and context</li>
+                <li><strong>Leaderboard:</strong> Rolling 4-week star count (private or public—team vote)</li>
+                <li><strong>Recognition Rewards (Future):</strong> Stars convert to small bonuses or perks (e.g., "5 stars = coffee voucher")</li>
+            </ul>
+        </div>
+
+        <div class="subsection-title">4. Reports + Insights</div>
+        <div class="content-block">
+            <p>Executive dashboards and exports.</p>
+            <ul class="feature-list">
+                <li><strong>Expense Summary:</strong> Category breakdown, vendor trends, top spenders</li>
+                <li><strong>Project Profitability:</strong> Margin by project, cost trends, phase-by-phase breakdown</li>
+                <li><strong>Team Recognition Report:</strong> Top performers, engagement trends, culture insights</li>
+                <li><strong>Export:</strong> CSV/PDF for accounting, board reports, or client proposals</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Data Model -->
+    <section>
+        <div class="section-title">Data Model (Multi-Tenant Ready)</div>
+        <div class="content-block">
+            <p>Designed for scale. Every table includes a <code>tenant_id</code> to isolate data per customer (agency/studio).</p>
+
+            <table>
+                <tr>
+                    <th>Entity</th>
+                    <th>Key Fields</th>
+                </tr>
+                <tr>
+                    <td><strong>Tenant</strong></td>
+                    <td>id, name, plan, created_at, workspace_url</td>
+                </tr>
+                <tr>
+                    <td><strong>User</strong></td>
+                    <td>id, tenant_id, email, role (admin/manager/member), created_at</td>
+                </tr>
+                <tr>
+                    <td><strong>Expense</strong></td>
+                    <td>id, tenant_id, user_id, amount, category, project_id, description, receipt_url, created_at</td>
+                </tr>
+                <tr>
+                    <td><strong>Project</strong></td>
+                    <td>id, tenant_id, name, status, budget, revenue, start_date, end_date, team_members</td>
+                </tr>
+                <tr>
+                    <td><strong>Recognition</strong></td>
+                    <td>id, tenant_id, stars (1-5), performer_id, reviewer_id, category, week, note</td>
+                </tr>
+                <tr>
+                    <td><strong>EncouragementLog</strong></td>
+                    <td>id, tenant_id, user_id, title, description, image_url, type (win/challenge/moment), created_at</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Architecture -->
+    <section>
+        <div class="section-title">Architecture Overview</div>
+        <div class="content-block">
+            <p><strong>Stack:</strong> React (frontend), Node.js + Express (backend), PostgreSQL (database), AWS S3 (file storage).</p>
+
+            <div class="subsection-title">Frontend (React)</div>
+            <ul class="feature-list">
+                <li>React 18 + TypeScript</li>
+                <li>State: Redux or Zustand (for tenant/auth context)</li>
+                <li>UI: Tailwind CSS + custom component library</li>
+                <li>Mobile: Responsive design; native apps later (React Native)</li>
+            </ul>
+
+            <div class="subsection-title">Backend (Node.js + Express)</div>
+            <ul class="feature-list">
+                <li>REST API (or GraphQL future phase)</li>
+                <li>Auth: JWT + OAuth2 (Google, email invite workflows)</li>
+                <li>Middleware: Tenant isolation, rate limiting, logging</li>
+                <li>Jobs: Node-cron for weekly star summaries, expense reminders</li>
+            </ul>
+
+            <div class="subsection-title">Database (PostgreSQL)</div>
+            <ul class="feature-list">
+                <li>Schema: tenant_id on all tables (row-level security via RLS policies)</li>
+                <li>Indexes: tenant_id + created_at for fast queries</li>
+                <li>Backup: Daily + point-in-time recovery</li>
+            </ul>
+
+            <div class="subsection-title">Infrastructure</div>
+            <ul class="feature-list">
+                <li>Hosting: Vercel (frontend), AWS Lambda/Elastic Beanstalk (backend), RDS (database)</li>
+                <li>CDN: Cloudflare</li>
+                <li>File Storage: AWS S3 (receipts, images)</li>
+                <li>Monitoring: Sentry (errors), Datadog (metrics)</li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- MVP Roadmap -->
+    <section>
+        <div class="section-title">MVP Roadmap: Arvi Internal (Weeks 1–6)</div>
+        <div class="content-block">
+            <p><strong>Goal:</strong> Arvi team actively using ExpenseArvi for real expenses + weekly recognition.</p>
+
+            <div class="phase">
+                <div class="phase-title">Week 1–2: Foundation</div>
+                <div class="phase-details">Aravind + Vinitha (backend), Manoj (designs/data)</div>
+                <ul class="feature-list">
+                    <li>Setup: React repo + Node backend, DB schema, auth (email invite)</li>
+                    <li>Core UI: Landing, login, dashboard shell</li>
+                    <li>API: User management, tenant setup</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">Week 3–4: Expense Ledger</div>
+                <div class="phase-details">Core functionality ready for data entry</div>
+                <ul class="feature-list">
+                    <li>UI: Expense form (amount, category, project, description, receipt upload)</li>
+                    <li>API: Create, read, list expenses + soft delete</li>
+                    <li>Logic: Auto-tag by vendor, category validation</li>
+                    <li>MVP Categories: Business, Digital, Team Meals, Project-specific</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">Week 5: Recognition Module</div>
+                <div class="phase-details">Weekly stars + encouragement board</div>
+                <ul class="feature-list">
+                    <li>UI: Star-rating form (performer, category, note), encouragement feed</li>
+                    <li>API: Save recognition entries, leaderboard query</li>
+                    <li>Workflow: Weekly prompt (Monday morning) to rate team</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">Week 6: Polish + Launch</div>
+                <div class="phase-details">Testing, real data, feedback loops</div>
+                <ul class="feature-list">
+                    <li>Testing: Invite Arvi team, log real expenses, test workflows</li>
+                    <li>Fixes: Bugs, UX tweaks based on feedback</li>
+                    <li>Analytics: Track usage, adoption</li>
+                    <li>Go-live: Arvi using ExpenseArvi for Sept expenses</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase 2 -->
+    <section>
+        <div class="section-title">Phase 2: Multi-Tenant Scaling (Weeks 7–12)</div>
+        <div class="content-block">
+            <p><strong>Goal:</strong> Prepare for paying customers. Add Project Tracker and Reports, harden multi-tenancy, create onboarding flow.</p>
+
+            <div class="phase">
+                <div class="phase-title">Week 7–8: Project Tracker</div>
+                <ul class="feature-list">
+                    <li>UI: Project CRUD, status dropdown, budget input, team assignment</li>
+                    <li>Expense Linking: Link existing expenses to projects, auto-roll up costs</li>
+                    <li>Dashboard: Project list with budget vs. actual, status badges</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">Week 9: Reports + Exports</div>
+                <ul class="feature-list">
+                    <li>Summary Dashboard: Expense breakdown by category + project, top spenders</li>
+                    <li>Export: CSV for accounting, PDF for client proposals</li>
+                    <li>Charts: Simple bar/pie for visual breakdowns</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">Week 10–11: Multi-Tenancy Hardening</div>
+                <ul class="feature-list">
+                    <li>Auth: Tenant domain (app.expensearvi.com vs. tenant.expensearvi.com or vanity domains)</li>
+                    <li>Onboarding: Sign-up flow, team invite, workspace setup wizard</li>
+                    <li>Security: Row-level DB policies, API tenant checks, audit logs</li>
+                    <li>Admin Panel: User management, plan upgrades, billing (Stripe integration stub)</li>
+                </ul>
+            </div>
+
+            <div class="phase">
+                <div class="phase-title">Week 12: Launch Prep</div>
+                <ul class="feature-list">
+                    <li>Docs: API docs, user guide, admin quickstart</li>
+                    <li>Marketing Site: Landing page, pricing, FAQ</li>
+                    <li>Beta Cohort: Recruit 3–5 agencies for beta testing</li>
+                    <li>Monitoring: Alerts, error tracking, performance baseline</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monetization -->
+    <section>
+        <div class="section-title">Monetization Model</div>
+        <div class="content-block">
+            <p><strong>Initial focus:</strong> B2B SaaS for agencies and creative studios. Revenue model is usage-based + seat-based.</p>
+
+            <table>
+                <tr>
+                    <th>Plan</th>
+                    <th>Price / Month</th>
+                    <th>Includes</th>
+                </tr>
+                <tr>
+                    <td><strong>Starter</strong></td>
+                    <td>₹4,999</td>
+                    <td>Up to 5 team members, 500 expenses/month, basic reports</td>
+                </tr>
+                <tr>
+                    <td><strong>Professional</strong></td>
+                    <td>₹12,999</td>
+                    <td>Up to 20 team members, unlimited expenses, advanced reports, project tracking</td>
+                </tr>
+                <tr>
+                    <td><strong>Enterprise</strong></td>
+                    <td>Custom</td>
+                    <td>Custom seats, API access, SSO, white-label, SLA support</td>
+                </tr>
+            </table>
+
+            <div class="subsection-title">Future Revenue Streams</div>
+            <ul class="feature-list">
+                <li><strong>Add-ons:</strong> Expense automation (receipt OCR), Slack integration, accounting software sync (QuickBooks, GST filing)</li>
+                <li><strong>White-Label:</strong> Agencies reselling ExpenseArvi to their clients (30% margin for partner)</li>
+                <li><strong>Transaction Fees:</strong> 2–3% on expenses synced to accounting platforms</li>
+            </ul>
+
+            <div class="highlight">
+                <p><strong>Year 1 Target:</strong> 20 paying customers × ₹12,999 avg MRR = ₹31L ARR by end of 2027.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Metrics -->
+    <section>
+        <div class="section-title">Success Metrics</div>
+        <div class="content-block">
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Target (Week 6)</th>
+                    <th>Target (Week 12)</th>
+                </tr>
+                <tr>
+                    <td><strong>Arvi Internal Adoption</strong></td>
+                    <td>100% of team logging expenses weekly</td>
+                    <td>N/A (rolling forward)</td>
+                </tr>
+                <tr>
+                    <td><strong>Expenses Logged</strong></td>
+                    <td>200+ entries</td>
+                    <td>500+ entries</td>
+                </tr>
+                <tr>
+                    <td><strong>Recognition Participation</strong></td>
+                    <td>80%+ team rating weekly</td>
+                    <td>85%+ for paying customers</td>
+                </tr>
+                <tr>
+                    <td><strong>Paid Sign-ups</strong></td>
+                    <td>N/A</td>
+                    <td>5+ customers in beta</td>
+                </tr>
+                <tr>
+                    <td><strong>Feature Usage</strong></td>
+                    <td>100% of core features used</td>
+                    <td>90%+ of features adopted across beta cohort</td>
+                </tr>
+                <tr>
+                    <td><strong>Time Saved</strong></td>
+                    <td>10+ hours/week (expense tracking vs. spreadsheets)</td>
+                    <td>20+ hours/week for teams using project tracking</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section>
+        <div class="section-title">Next Steps</div>
+        <div class="content-block">
+            <ol>
+                <li><strong>Week 1 Kickoff:</strong> Design sprint with Aravind (UX) + Vinitha (API design). Finalize data schema and API endpoints.</li>
+                <li><strong>Repository Setup:</strong> Create monorepo (or separate frontend/backend repos). CI/CD pipeline via GitHub Actions.</li>
+                <li><strong>Design System:</strong> Build reusable React components aligned with Arvi brand (use Arvi's existing CSS framework or Tailwind).</li>
+                <li><strong>Invite Beta:</strong> Week 4: Invite Arvi team to test. Gather feedback daily.</li>
+                <li><strong>Pitch Deck:</strong> Week 8: Prepare demo + pitch deck for beta customer outreach. Highlight ROI (cost visibility + team morale).</li>
+                <li><strong>Launch Event:</strong> Week 13: Soft launch to 3–5 beta agencies. Gather testimonials, refine based on feedback.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>ExpenseArvi — Internal Specification | July 2026 | Arvi Interactive</p>
+        <p>Questions? Reach out to Aravind: aravind@arviinteractive.in</p>
+    </div>
+</body>
+</html>
